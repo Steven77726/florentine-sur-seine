@@ -75,3 +75,7 @@ form=form.replace('<button type="submit">','<button class="btn" type="submit">')
 quote_body='''<div class="container quote-layout"><div class="quote-intro"><p class="eyebrow">Faisons connaissance</p><h1>Votre événement<br><em>commence ici.</em></h1><p class="lead">Une date précise ou une première idée ? Quelques informations suffisent pour préparer notre échange.</p><p class="note">Envoyez votre demande directement par e-mail, ou préparez un message à relire dans WhatsApp.</p></div><div>'''+form+'''<p class="quote-assurance">Sans paiement · Sans réservation automatique</p></div></div>'''
 page('/devis-peniche.html','Parlons de votre événement','Préparez votre demande de devis pour Florentine, Mistinguett ou Alizé. Un formulaire simple, puis un message à relire dans WhatsApp ou par e-mail.',quote_body,mobile=False,extra='<link rel="preconnect" href="https://formsubmit.co" crossorigin><script defer src="/devis-intelligent.js?v=20261128-no-public-phone"></script>')
 print('8 pages principales générées : accueil, collection, photos, privatisation, trois péniches et devis.')
+
+# Rebuild only JSON-LD after regenerating public templates (also when imported by harmonize-pages).
+import subprocess
+subprocess.run(['node', str(ROOT/'scripts/build-schema.mjs')], check=True)

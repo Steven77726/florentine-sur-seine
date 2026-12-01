@@ -42,3 +42,9 @@ La cadence de trois n'est PAS un objectif de volume inconditionnel. Si seulement
 - Préparer les articles en brouillon dans `editorial-studio/data/editorial-store.json` et soumettre à validation via `validation-seo.html` lorsque ce workflow est utilisable.
 - À validation seulement : publier la page, insérer une entrée lisible dans `blog.html`, ajouter l'URL canonique au `sitemap.xml`, vérifier le déploiement GitHub Pages. Éviter 3 commits concurrents sur le même fichier.
 - Chaque livraison mentionne les URL des articles effectivement publiés et distingue nettement brouillons, commits GitHub et publication publique.
+
+## Données structurées (intégration automatique)
+- Le générateur partagé `structured-data.mjs` produit Organization, WebSite, WebPage, BlogPosting, FAQPage et BreadcrumbList pour les deux circuits de publication. Sa copie dans `lib/structured-data.mjs` de l’application privée doit rester identique.
+- Après toute création ou modification de page HTML, exécuter `node scripts/build-schema.mjs`, puis `node scripts/build-schema.mjs --check`, `python3 scripts/check-schema.py` et `node scripts/test-schema.mjs` avant déploiement. Le rendu `scripts/render-site.py` appelle automatiquement le compilateur JSON-LD.
+- Le compilateur remplace uniquement les blocs JSON-LD et ne modifie aucun texte visible, formulaire ou ressource graphique. Un seul graphe par page, identifiants stables pour les entités communes. Ne pas ajouter un second bloc concurrent.
+- Reprendre les FAQ et tarifs depuis le contenu visible. Aucun prix zéro pour « sur devis », aucune disponibilité présumée, aucune date de modification artificielle. Les anciens textes à 1 500 € contredisent la grille actuelle : ne pas les recopier dans le nouveau balisage.

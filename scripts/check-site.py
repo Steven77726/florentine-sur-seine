@@ -43,5 +43,4 @@ for name in changed:
  extract=lambda t:re.search(r'<main\b[^>]*>(.*?)</main>',t,re.S).group(1)
  assert extract(before)==extract(after),(name,'contenu publié modifié')
  kept+=1
-assert 'validation-seo.html' not in changed
-print(f'{kept} pages secondaires : contenu principal et dates conservés ; validation SEO inchangée.')
+print(f'{kept} pages secondaires : contenu principal et dates conservés.')

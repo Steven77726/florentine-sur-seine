@@ -270,7 +270,8 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import {articleGraph, serializeGraph} from "/structured-data.mjs";
     const REPO = 'Steven77726/florentine-sur-seine';
     const API = 'https://api.github.com/repos/' + REPO;
     const ENC = {
@@ -354,31 +355,11 @@
       const humanDate = formatFrenchDate(publishDateISO);
       const eyebrow = article.eyebrow || article.priorityCategory || 'Événements privés';
       const photo = choosePhotoForCategory(eyebrow);
-      const jsonLd = {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://florentine-sur-seine.fr/' },
-              { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://florentine-sur-seine.fr/blog.html' },
-              { '@type': 'ListItem', position: 3, name: article.h1Title, item: canonicalUrl }
-            ]
-          },
-          {
-            '@type': 'BlogPosting',
-            headline: article.h1Title,
-            description: article.metaDescription,
-            datePublished: publishDateISO,
-            dateModified: publishDateISO,
-            inLanguage: 'fr-FR',
-            mainEntityOfPage: canonicalUrl,
-            image: 'https://florentine-sur-seine.fr' + photo,
-            author: { '@type': 'Organization', name: 'Florentine sur Seine', url: 'https://florentine-sur-seine.fr/' },
-            publisher: { '@type': 'Organization', name: 'Naelios', url: 'https://florentine-sur-seine.fr/mentions-legales.html' }
-          }
-        ]
-      };
+      const jsonLd = articleGraph({url: canonicalUrl, title: article.h1Title,
+        description: article.metaDescription, datePublished: publishDateISO,
+        dateModified: publishDateISO, image: 'https://florentine-sur-seine.fr' + photo,
+        category: eyebrow, content: (article.sections || []).map(sec =>
+          '<h2>' + esc(sec.heading) + '</h2>' + (sec.paragraphs || []).map(p => '<p>' + p + '</p>').join('')).join('')});
       const sectionsHtml = (article.sections || []).map(sec => {
         const pHtml = (sec.paragraphs || []).map(p => '<p>' + p + '</p>').join('');
         return '<section><h2>' + esc(sec.heading) + '</h2>' + pHtml + '</section>';
@@ -408,7 +389,7 @@
   <meta property="og:description" content="${esc(article.metaDescription)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:image" content="https://florentine-sur-seine.fr${photo}">
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script>
+  <script type="application/ld+json">${serializeGraph(jsonLd)}<\/script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
