@@ -73,7 +73,7 @@ Le balisage facilite l’interprétation du contenu, sans garantir indexation, p
 
 ```sh
 node scripts/build-schema.mjs --check
-python3 scripts/check-schema.py --compare d9fc2beb3d6166919b088247068f64253dbdc56e
+python3 scripts/check-schema.py --compare d9fc2beb3d6166919b088247068f64253dbdc56e --allow-price-correction
 node scripts/test-schema.mjs
 python3 scripts/check-site.py
 ```

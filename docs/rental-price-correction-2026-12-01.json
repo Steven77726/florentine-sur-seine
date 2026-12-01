@@ -422,6 +422,39 @@
     "only_authorized_amount_changed_outside_jsonld": true
   },
   "production": {
-    "status": "pending_final_check"
+    "production_urls_checked": 120,
+    "http_200": 120,
+    "matches_validated_source": 120,
+    "canonical_pages_checked": 109,
+    "historical_article_dates_preserved": 93,
+    "obsolete_rental_tariffs_remaining": 0,
+    "unrelated_content_design_forms_and_other_tariffs_preserved": true,
+    "graph_counts": {
+      "Organization": 218,
+      "WebSite": 109,
+      "WebPage": 109,
+      "BreadcrumbList": 108,
+      "EventVenue": 94,
+      "Service": 104,
+      "Offer": 117,
+      "BlogPosting": 93,
+      "FAQPage": 11
+    },
+    "status": "succeeded",
+    "source_commit": "330173bb4407e70c2f2aed81060e1402d402420f",
+    "deployment_url": "https://github.com/Steven77726/florentine-sur-seine/actions/runs/46640385515",
+    "ci_url": "https://github.com/Steven77726/florentine-sur-seine/actions/runs/46640387130"
+  },
+  "private_application_deployment": {
+    "status": "succeeded",
+    "version": 30,
+    "version_id": "appgprj_6ac4dd9e39bc8191a2d72537d643f562~appgver_77f3d35e06fc81918dcfa8400df07597",
+    "deployment_id": "appgdep_6b0eb4d1771881919bab1fe2de3a1732",
+    "source_commit": "211c2df398ccff3d07d56a75bbaf3fee2d510964",
+    "url": "https://florentine-sur-seine.saaaaaaa2626.chatgpt.site",
+    "articles_read_back": 18,
+    "articles_corrected": 4,
+    "obsolete_rental_tariffs_remaining_in_exposed_data": 0,
+    "unrelated_changes": 0
   }
 }

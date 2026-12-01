@@ -19,3 +19,9 @@ Tous les autres tarifs, textes, liens, dates de publication/mise à jour, formul
 Le module partagé `rental-price-policy.mjs` intervient dans les deux circuits de publication et à la lecture des articles conservés par l’application privée. Il empêche le tarif périmé de revenir depuis ces entrées éditoriales. Les montants sans lien avec la location (par exemple le coût d’un DJ ou d’un traiteur) sont testés comme inchangés. Les charges historiques brutes de la base privée sont conservées ; les valeurs exposées et utilisées par la publication sont corrigées, sans modification de statut ni de date.
 
 Le détail des 75 URL, les tests et le résultat du contrôle de production sont consignés dans [le relevé JSON](rental-price-correction-2026-12-01.json). Les montants utilisés uniquement comme cas négatifs dans les tests techniques ne sont pas du contenu commercial du site.
+
+## Contrôle après déploiement
+
+**Déploiement réussi.** Les 120 URL contrôlées répondent HTTP 200 et correspondent exactement aux sources validées : 109 pages canoniques, leurs URL techniques et les fichiers éditoriaux servis. Aucune variante du tarif périmé n’a été retrouvée dans ces réponses, les métadonnées ou le JSON-LD. Les 18 articles de l’application éditoriale ont été relus après son déploiement : les 4 entrées concernées exposent le tarif corrigé, sans autre modification. Les 93 jeux de dates historiques et tous les autres tarifs restent identiques.
+
+[Déploiement public](https://github.com/Steven77726/florentine-sur-seine/actions/runs/46640385515) · [Validation automatique](https://github.com/Steven77726/florentine-sur-seine/actions/runs/46640387130). L’application de publication utilise la version 30 validée et déployée.

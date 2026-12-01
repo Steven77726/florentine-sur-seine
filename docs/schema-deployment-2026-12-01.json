@@ -42,6 +42,8 @@
   "remaining_editorial_issue": {
     "old_1500_eur_in_articles": 74,
     "old_1500_eur_in_blog_index": true,
-    "old_1500_eur_offers_added": 0
+    "old_1500_eur_offers_added": 0,
+    "resolved": true,
+    "resolution_report": "rental-price-correction-2026-12-01.json"
   }
 }
