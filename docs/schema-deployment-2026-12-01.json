@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "site": "https://florentine-sur-seine.fr/",
+  "source_commit": "ce279d58e4bfc68c51b25c6629737a4325a15458",
+  "public_deployment": {
+    "status": "success",
+    "workflow_url": "https://github.com/Steven77726/florentine-sur-seine/actions/runs/46637309314"
+  },
+  "schema_ci": {
+    "status": "success",
+    "workflow_url": "https://github.com/Steven77726/florentine-sur-seine/actions/runs/46637314034"
+  },
+  "editorial_deployment": {
+    "status": "succeeded",
+    "version": 28,
+    "version_id": "appgprj_6ac4dd9e39bc8191a2d72537d643f562~appgver_c7d6d47cfe0081919ed12f139da7b395",
+    "deployment_id": "appgdep_6b0eb06b7bfc81919429bcb91df707b4",
+    "url": "https://florentine-sur-seine.saaaaaaa2626.chatgpt.site",
+    "source_commit": "885ac758195a9619f373a125540e4f533ee88de7"
+  },
+  "public_verification": {
+    "urls": 115,
+    "http_200": 115,
+    "exact_source_matches": 115,
+    "canonical_content_pages": 109,
+    "blog_postings": 93,
+    "breadcrumbs": 108,
+    "faq_pages": 11,
+    "distinct_event_venues": 3,
+    "distinct_services": 9,
+    "distinct_offers": 4,
+    "html_unchanged_outside_jsonld": true,
+    "historical_article_dates_preserved": 93
+  },
+  "verification_limits": [
+    "No live article was published solely for testing.",
+    "No authenticated Google Search Console or Bing Webmaster Tools inspection.",
+    "No claim of a Google Rich Results Test or Schema.org Validator UI certification."
+  ],
+  "remaining_editorial_issue": {
+    "old_1500_eur_in_articles": 74,
+    "old_1500_eur_in_blog_index": true,
+    "old_1500_eur_offers_added": 0
+  }
+}
