@@ -16,7 +16,7 @@ L’inventaire URL par URL avant/après figure dans `schema-inventory-2026-12-01
 | 8 pages commerciales ne décrivent qu’un WebPage | Accueil, péniches, photos, devis, privatisation et trois fiches | Graphe contextualisé avec lieux, prestations et offres uniquement lorsqu’ils sont concernés |
 | Les 3 EventVenue existants représentent Florentine sous trois identités liées aux prestations | Pages mariage, anniversaire et entreprise | Un identifiant canonique par lieu, repris dans les pages pertinentes ; ajout de Mistinguett et Alizé |
 | `priceRange` utilisé sur EventVenue alors que cette propriété vise LocalBusiness | 3 pages commerciales | Suppression du champ inadapté ; offres de location séparées, conformes à la grille visible |
-| Aucun Service ni Offer | Prestations et grille tarifaire | 9 services distincts ; 4 offres Florentine, reprises sur les 3 pages affichant la grille |
+| Aucun Service ni Offer | Prestations et grille tarifaire | 9 services distincts ; 4 offres Florentine, reprises sur les 16 pages affichant leurs montants actuels |
 | Aucun FAQPage malgré les FAQ affichées | 11 pages : 5 pages commerciales et 6 articles | Questions et réponses extraites du HTML visible ; un seul jeu sans répétition à l’intérieur de chaque page |
 | BreadcrumbList présent sur seulement 79 pages | 108 pages internes canoniques | Fil d’Ariane complet sur les 108 pages internes |
 | 93 BlogPosting présents mais incomplets et sans identité commune | Tous les articles | Identifiants, relations à la page et au site, éditeur et auteur explicites, descriptions et images existantes lorsqu’elles existent ; dates historiques préservées |
@@ -33,7 +33,7 @@ Avant correction, 18 BlogPosting n’avaient pas de description, 20 n’avaient 
 
 ## Automatisation
 
-`structured-data.mjs` est le générateur commun. Les schémas sont présents directement dans le HTML livré : aucun JavaScript côté visiteur n’est nécessaire pour les créer.
+`structured-data.mjs` est le générateur commun. `rental-data.mjs` est généré depuis les informations visibles de Florentine et sa grille de location ; il est partagé avec l’application privée pour les futurs articles mentionnant les prix. Les schémas sont présents directement dans le HTML livré : aucun JavaScript côté visiteur n’est nécessaire pour les créer.
 
 1. Le compilateur `node scripts/build-schema.mjs` lit les pages, les FAQ, la grille tarifaire et les métadonnées existantes ; il remplace uniquement les anciens blocs JSON-LD.
 2. `scripts/render-site.py` lance automatiquement ce compilateur après régénération des pages commerciales.
@@ -55,7 +55,7 @@ Contrôles exécutés sur les 109 pages :
 - Égalité octet par octet de tout le HTML hors JSON-LD avant/après sur les 109 pages : aucune modification de design, contenu visible, lien, formulaire ou script fonctionnel public.
 - Tests du vrai modèle de publication historique et du serveur éditorial : création du graphe des futurs articles, échappement de `</script>`, absence de doublons, autorisation propriétaire, brouillons privés, CSRF, publication atomique et idempotence.
 
-Le nombre d’occurrences d’un lieu ou d’une organisation sur plusieurs pages n’est pas un doublon d’entité : leurs identifiants canoniques restent identiques. Quatre offres distinctes apparaissent sur trois pages, soit 12 occurrences de nœuds Offer.
+Le nombre d’occurrences d’un lieu ou d’une organisation sur plusieurs pages n’est pas un doublon d’entité : leurs identifiants canoniques restent identiques. Quatre offres distinctes apparaissent sur seize pages, soit 45 occurrences de nœuds Offer. Les articles ou pages qui citent seulement une partie de la grille ne reçoivent que les offres correspondant aux montants visibles. Les conditions exactes sont reprises de la grille canonique, sans créer de tarif supplémentaire.
 
 Ces contrôles ne constituent pas une certification par l’interface Google Rich Results Test ou Schema.org Validator. Aucun résultat Search Console ou Bing Webmaster Tools n’est inventé.
 

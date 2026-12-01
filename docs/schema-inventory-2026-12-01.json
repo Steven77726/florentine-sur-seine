@@ -14,7 +14,8 @@
       "BreadcrumbList",
       "EventVenue",
       "Service",
-      "Service"
+      "Service",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   },
@@ -113,7 +114,13 @@
       "WebSite",
       "WebPage",
       "BreadcrumbList",
-      "BlogPosting"
+      "BlogPosting",
+      "EventVenue",
+      "Service",
+      "Offer",
+      "Offer",
+      "Offer",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   },
@@ -198,7 +205,11 @@
       "WebSite",
       "WebPage",
       "BreadcrumbList",
-      "BlogPosting"
+      "BlogPosting",
+      "EventVenue",
+      "Service",
+      "Offer",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   },
@@ -859,7 +870,13 @@
       "WebPage",
       "FAQPage",
       "BreadcrumbList",
-      "BlogPosting"
+      "BlogPosting",
+      "EventVenue",
+      "Service",
+      "Offer",
+      "Offer",
+      "Offer",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   },
@@ -1062,7 +1079,13 @@
       "WebSite",
       "WebPage",
       "BreadcrumbList",
-      "BlogPosting"
+      "BlogPosting",
+      "EventVenue",
+      "Service",
+      "Offer",
+      "Offer",
+      "Offer",
+      "Offer"
     ],
     "historical_price_1500_visible": true
   },
@@ -1079,7 +1102,12 @@
       "WebSite",
       "WebPage",
       "BreadcrumbList",
-      "BlogPosting"
+      "BlogPosting",
+      "EventVenue",
+      "Service",
+      "Offer",
+      "Offer",
+      "Offer"
     ],
     "historical_price_1500_visible": true
   },
@@ -1231,7 +1259,13 @@
       "WebSite",
       "WebPage",
       "BreadcrumbList",
-      "BlogPosting"
+      "BlogPosting",
+      "EventVenue",
+      "Service",
+      "Offer",
+      "Offer",
+      "Offer",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   },
@@ -1431,7 +1465,11 @@
       "WebSite",
       "WebPage",
       "BreadcrumbList",
-      "BlogPosting"
+      "BlogPosting",
+      "EventVenue",
+      "Service",
+      "Offer",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   },
@@ -1566,7 +1604,13 @@
       "WebPage",
       "FAQPage",
       "BreadcrumbList",
-      "BlogPosting"
+      "BlogPosting",
+      "EventVenue",
+      "Service",
+      "Offer",
+      "Offer",
+      "Offer",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   },
@@ -1598,7 +1642,11 @@
       "Organization",
       "WebSite",
       "WebPage",
-      "BreadcrumbList"
+      "BreadcrumbList",
+      "EventVenue",
+      "Service",
+      "Offer",
+      "Offer"
     ],
     "historical_price_1500_visible": true
   },
@@ -1699,7 +1747,8 @@
       "BreadcrumbList",
       "EventVenue",
       "Service",
-      "Service"
+      "Service",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   },
@@ -1734,7 +1783,8 @@
       "Service",
       "EventVenue",
       "Service",
-      "Service"
+      "Service",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   },
@@ -1851,7 +1901,8 @@
       "BreadcrumbList",
       "EventVenue",
       "Service",
-      "Service"
+      "Service",
+      "Offer"
     ],
     "historical_price_1500_visible": false
   }

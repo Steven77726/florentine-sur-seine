@@ -1,4 +1,5 @@
 /* Shared by the static compiler and both SEO publication paths. No DOM mutation. */
+import rentalFacts from './rental-data.mjs';
 export const ORIGIN = 'https://florentine-sur-seine.fr';
 export const ORGANIZATION_ID = ORIGIN + '/#organization';
 export const PUBLISHER_ID = ORIGIN + '/#publisher';
@@ -82,7 +83,29 @@ export function articleGraph({url, title, description, datePublished, dateModifi
     breadcrumbs: [{name: 'Accueil', url: ORIGIN + '/'},
       {name: 'Blog', url: ORIGIN + '/blog.html'}, {name: title, url}],
     faq: faqFromHtml(content),
-    post: {datePublished, dateModified, image, articleSection: category}});
+    post: {datePublished, dateModified, image, articleSection: category}}, rentalNodes(clean(content)));
+}
+
+export const rentalService = v => ({'@type':'Service','@id':v.url+'#service',name:'Privatisation de '+v.name,
+  serviceType:'Location de péniche pour événement privé ou professionnel',url:v.url,
+  description:v.description,provider:ref(PUBLISHER_ID),brand:ref(ORGANIZATION_ID),
+  availableChannel:{'@type':'ServiceChannel',serviceUrl:ORIGIN+'/devis-peniche.html',serviceLocation:ref(v['@id'])}});
+
+export function rentalNodes(text, facts = rentalFacts) {
+  const selected=facts.offers.filter(o=>{
+    const digits=String(o.price);
+    return new RegExp('(?<!\\d)'+digits[0]+'\\s*'+digits.slice(1)+'(?!\\d)(?=[^€]{0,16}€)').test(text);
+  });
+  if (!selected.length) return [];
+  const venue={...facts.venue},service=rentalService(venue);
+  const offers=selected.map(o=>{
+    const index=facts.offers.findIndex(x=>x.slot===o.slot && x.days===o.days);
+    return {'@type':'Offer','@id':venue.url+'#offer-'+(index+1),name:'Location Florentine · '+o.slot+' · '+o.days,
+      description:o.slot+' · '+o.days+'. Location de la péniche, hors options. Disponibilité, horaires et conditions à confirmer par devis.',
+      url:venue.url+'#tarifs',price:o.price,priceCurrency:'EUR',itemOffered:ref(service['@id'])};
+  });
+  service.offers=offers.map(o=>ref(o['@id']));
+  return [venue,service,...offers];
 }
 
 export function serializeGraph(graph) {

@@ -139,6 +139,16 @@ def venue(key, path, name, street, locality, postal):
 def collect():
     models = [inspect(p) for p in sorted([*ROOT.glob('*.html'), *ROOT.glob('blog/*.html')]) if p.name!='validation-seo.html']
     models = [m for m in models if m]
+    # Reuse the verified rental grid on pages that quote its current amounts in
+    # prose or starting-price links. Never turn historic 1,500 EUR copy into an offer.
+    grid = next(m['offers'] for m in models if m['path']=='index.html')
+    for m in models:
+        if m['offers']: continue
+        for offer in grid:
+            digits=str(offer['price'])
+            amount=digits[0]+r'\s*'+digits[1:]
+            if re.search(r'(?<!\d)'+amount+r'(?!\d)(?=[^€]{0,16}€)', m['text']):
+                m['offers'].append(dict(offer))
     venues = [venue('florentine','privatisation-peniche-florentine-boulogne.html','Florentine sur Seine','52 quai du Point du Jour','Boulogne-Billancourt','92100'),
         venue('mistinguett','privatisation-peniche-mistinguett-paris-bercy.html','Mistinguett','Port de la Râpée','Paris','75012'),
         venue('alize','privatisation-peniche-alize-paris-bercy.html','Alizé','Port de la Râpée','Paris','75012')]

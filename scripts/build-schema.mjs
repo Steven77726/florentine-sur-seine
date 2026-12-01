@@ -3,17 +3,18 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
-import {pageGraph, serializeGraph, faqFromHtml, ORIGIN, PUBLISHER_ID, ORGANIZATION_ID} from '../structured-data.mjs';
+import {pageGraph, serializeGraph, faqFromHtml, rentalService as rental, rentalNodes, ORIGIN, PUBLISHER_ID, ORGANIZATION_ID} from '../structured-data.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const {models, venues} = JSON.parse(execFileSync('python3', [resolve(root, 'scripts/schema-model.py')], {encoding:'utf8', maxBuffer:16*1024*1024}));
 const check = process.argv.includes('--check');
 const ld = /<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\s*>/gi;
 const ref = id => ({'@id':id});
-const rentalID = ORIGIN + '/privatisation-peniche-florentine-boulogne.html#service';
-const rental = v => ({'@type':'Service','@id':v.url+'#service',name:'Privatisation de '+v.name,
-  serviceType:'Location de péniche pour événement privé ou professionnel',url:v.url,
-  description:v.description,provider:ref(PUBLISHER_ID),brand:ref(ORGANIZATION_ID),
-  availableChannel:{'@type':'ServiceChannel',serviceUrl:ORIGIN+'/devis-peniche.html',serviceLocation:ref(v['@id'])}});
+const masterOffers=models.find(m=>m.path==='index.html').offers;
+const facts={venue:venues[0],offers:masterOffers};
+const factsPath=resolve(root,'rental-data.mjs');
+const factsSource='// Generated from the visible Florentine venue page and rental table.\nexport default '+JSON.stringify(facts,null,2)+';\n';
+const factsChanged=readFileSync(factsPath,'utf8')!==factsSource;
+if (factsChanged && !check)writeFileSync(factsPath,factsSource);
 let changed=0;
 const counts={};
 for (const model of models) {
@@ -46,16 +47,10 @@ for (const model of models) {
     }
   }
   if (model.offers.length) {
-    if (!extra.some(n=>n['@id']===rentalID)) extra.push(rental(venues[0]));
-    const rentalNode=extra.find(n=>n['@id']===rentalID);
-    rentalNode.offers=[];
-    model.offers.forEach((offer,i)=>{
-      const id=venues[0].url+'#offer-'+(i+1);
-      rentalNode.offers.push(ref(id));
-      extra.push({'@type':'Offer','@id':id,name:'Location Florentine · '+offer.slot+' · '+offer.days,
-        description:offer.slot+' · '+offer.days+'. Location de la péniche, hors options. Disponibilité, horaires et conditions à confirmer par devis.',
-        url:venues[0].url+'#tarifs',price:offer.price,priceCurrency:'EUR',itemOffered:ref(rentalID)});
-    });
+    for (const n of rentalNodes(model.text,facts)) {
+      const index=extra.findIndex(x=>x['@id']===n['@id']);
+      if (index<0)extra.push(n);else extra[index]=n;
+    }
   }
   const graph=pageGraph(model,extra);
   const page=graph['@graph'].find(n=>n['@id']===model.url+'#webpage');
@@ -73,4 +68,4 @@ for (const model of models) {
   }
 }
 console.log(JSON.stringify({pages:models.length,changed,counts}));
-if (check && changed) {console.error('Run node scripts/build-schema.mjs to update stale JSON-LD.');process.exitCode=1;}
+if (check && (changed || factsChanged)) {console.error('Run node scripts/build-schema.mjs to update stale JSON-LD.');process.exitCode=1;}
