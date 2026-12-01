@@ -12,8 +12,10 @@ from datetime import datetime
 ROOT=Path(__file__).resolve().parent.parent
 spec=importlib.util.spec_from_file_location('schema_model',ROOT/'scripts/schema-model.py')
 model=importlib.util.module_from_spec(spec);spec.loader.exec_module(model)
-parser=argparse.ArgumentParser();parser.add_argument('--vocabulary',type=Path);parser.add_argument('--compare',default='HEAD')
+parser=argparse.ArgumentParser();parser.add_argument('--vocabulary',type=Path);parser.add_argument('--compare',default='HEAD');parser.add_argument('--allow-price-correction',action='store_true')
 args=parser.parse_args()
+price_spec=importlib.util.spec_from_file_location('rental_price',ROOT/'scripts/replace-rental-price.py')
+price_module=importlib.util.module_from_spec(price_spec);price_spec.loader.exec_module(price_module)
 counts=Counter();dates=0;unchanged=0
 vocab={}
 if args.vocabulary:
@@ -98,7 +100,8 @@ for m in model.collect()['models']:
     old=subprocess.run(['git','show',args.compare+':'+m['path']],cwd=ROOT,text=True,capture_output=True)
     if old.returncode==0:
         strip=lambda text:model.LD_RE.sub('',text)
-        assert strip(html)==strip(old.stdout),(m['path'],'Change outside JSON-LD')
+        expected=price_module.correct(old.stdout) if args.allow_price_correction else old.stdout
+        assert strip(html)==strip(expected),(m['path'],'Change outside authorized price correction/JSON-LD')
         unchanged+=1
         previous={k:n[k] for n in model.nodes_from_html(old.stdout) if 'BlogPosting' in model.types(n) for k in ('datePublished','dateModified') if k in n}
         if previous:

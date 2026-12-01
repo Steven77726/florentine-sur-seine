@@ -23,7 +23,7 @@ La cadence de trois n'est PAS un objectif de volume inconditionnel. Si seulement
 - **Prix affichés de location Florentine** : dimanche–mercredi **1 800 € journée / 2 500 € soirée** ; jeudi–samedi **2 000 € journée / 2 800 € soirée**, sous réserve de devis et de disponibilité, options supplémentaires non incluses. Calendrier indicatif, **pas** un planning de disponibilité en temps réel.
 - Options sur devis : bartender confirmé et bar à cocktails au tarif par personne ; prestataires food casher possibles à étudier. **Momento** (pizzas/antipasti) et **LAKAM** (carné/burgers) sont des pistes, pas des partenariats contractualisés. Ne jamais garantir leur disponibilité ni une certification sans vérification. Ne pas mélanger offres lactées et carnées.
 - **Formulaire de devis** : `/devis-peniche.html`, WhatsApp `+33 6 63 65 96 79`. Le formulaire e-mail doit être testé et le destinataire activé avant de promettre des notifications automatiques.
-- Ne jamais reprendre l'ancien prix d'appel de 1 500 € à la place des tarifs actuels.
+- Le prix d’appel de privatisation est de 1 800 € ; reprendre la grille actuelle selon le jour et le créneau.
 - Ne plus promouvoir les pages `/le-concept.html` et `/carte.html` (elles sont redirigées). Les trois nouvelles pages dédiées sont :
   - `/privatisation-peniche-florentine-boulogne.html`
   - `/privatisation-peniche-mistinguett-paris-bercy.html`
@@ -47,4 +47,8 @@ La cadence de trois n'est PAS un objectif de volume inconditionnel. Si seulement
 - Le générateur partagé `structured-data.mjs` produit Organization, WebSite, WebPage, BlogPosting, FAQPage et BreadcrumbList pour les deux circuits de publication. Sa copie dans `lib/structured-data.mjs` de l’application privée doit rester identique, ainsi que `rental-data.mjs`, généré depuis la grille et la fiche Florentine.
 - Après toute création ou modification de page HTML, exécuter `node scripts/build-schema.mjs`, puis `node scripts/build-schema.mjs --check`, `python3 scripts/check-schema.py` et `node scripts/test-schema.mjs` avant déploiement. Le rendu `scripts/render-site.py` appelle automatiquement le compilateur JSON-LD.
 - Le compilateur remplace uniquement les blocs JSON-LD et ne modifie aucun texte visible, formulaire ou ressource graphique. Un seul graphe par page, identifiants stables pour les entités communes. Ne pas ajouter un second bloc concurrent.
-- Reprendre les FAQ et tarifs depuis le contenu visible. Aucun prix zéro pour « sur devis », aucune disponibilité présumée, aucune date de modification artificielle. Les anciens textes à 1 500 € contredisent la grille actuelle : ne pas les recopier dans le nouveau balisage.
+- Reprendre les FAQ et tarifs depuis le contenu visible. Aucun prix zéro pour « sur devis », aucune disponibilité présumée, aucune date de modification artificielle. Le prix d’appel de location en journée est de 1 800 € : utiliser la grille actuelle pour le balisage et conserver les mentions HT/TTC existantes.
+
+## Correction du tarif de privatisation
+- Le module `rental-price-policy.mjs` corrige les anciennes variantes du tarif de privatisation dans les deux circuits de publication et à la lecture des données éditoriales conservées. Garder sa copie dans l’application privée identique. Les montants sans lien avec la location restent inchangés.
+- `node scripts/test-rental-price.mjs` vérifie les variantes typographiques, les mentions HT/TTC et la conservation des autres montants.

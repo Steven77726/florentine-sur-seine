@@ -272,6 +272,7 @@
 
   <script type="module">
     import {articleGraph, serializeGraph} from "/structured-data.mjs";
+    import {normalizeRentalArticle} from "/rental-price-policy.mjs";
     const REPO = 'Steven77726/florentine-sur-seine';
     const API = 'https://api.github.com/repos/' + REPO;
     const ENC = {
@@ -351,6 +352,7 @@
     }
 
     function buildArticleHtml(article, publishDateISO) {
+      article = normalizeRentalArticle(article);
       const canonicalUrl = 'https://florentine-sur-seine.fr/blog/' + article.slug + '.html';
       const humanDate = formatFrenchDate(publishDateISO);
       const eyebrow = article.eyebrow || article.priorityCategory || 'Événements privés';

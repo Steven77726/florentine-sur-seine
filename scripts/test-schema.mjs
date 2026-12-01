@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {articleGraph, serializeGraph, faqFromHtml, ORIGIN} from '../structured-data.mjs';
+import {normalizeRentalArticle} from '../rental-price-policy.mjs';
 
 const title='Un titre </script><script>alert(1)</script> & réel';
 const graph=articleGraph({url:ORIGIN+'/blog/test.html',title,description:'Description',
@@ -22,7 +23,7 @@ assert.equal(articleGraph({url:ORIGIN+'/blog/historical.html',title:'Historique'
 const source=readFileSync(new URL('../validation-seo.html',import.meta.url),'utf8');
 assert(source.includes('import {articleGraph, serializeGraph} from "/structured-data.mjs"'));
 const build=source.slice(source.indexOf('    function buildArticleHtml('),source.indexOf('    async function loadStoreFromGitHub'));
-const context={articleGraph,serializeGraph,formatFrenchDate:x=>x,
+const context={articleGraph,serializeGraph,normalizeRentalArticle,formatFrenchDate:x=>x,
   choosePhotoForCategory:()=>'/images/peniche-grand-salon.jpg',
   esc:x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
 vm.createContext(context);vm.runInContext(build,context);

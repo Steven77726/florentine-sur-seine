@@ -16,3 +16,4 @@ jobs:
       - run: node scripts/build-schema.mjs --check
       - run: python3 scripts/check-schema.py
       - run: node scripts/test-schema.mjs
+      - run: node scripts/test-rental-price.mjs

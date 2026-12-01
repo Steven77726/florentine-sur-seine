@@ -59,9 +59,9 @@ Le nombre d’occurrences d’un lieu ou d’une organisation sur plusieurs page
 
 Ces contrôles ne constituent pas une certification par l’interface Google Rich Results Test ou Schema.org Validator. Aucun résultat Search Console ou Bing Webmaster Tools n’est inventé.
 
-## Incohérence éditoriale restante
+## Correction éditoriale complémentaire
 
-**74 anciens articles et l’index du blog affichent encore le tarif historique de 1 500 €**, en contradiction avec la grille commerciale actuelle à partir de 1 800 €. Exemple : [réunion de direction](https://florentine-sur-seine.fr/blog/reunion-direction-peniche-boulogne-proche-paris-2026.html). Ces textes visibles ont été conservés dans cette intervention limitée au balisage ; ils nécessitent une correction éditoriale séparée. Aucun Offer à 1 500 € n’est créé. Lorsqu’une ancienne méta-description contenait ce prix, le nouveau graphe utilise un autre extrait réellement visible et sans prix périmé, ou omet la description si aucun extrait pertinent n’existe.
+Les 74 anciens articles et l’index du blog signalés par cet audit ont ensuite été corrigés au prix d’appel actuel de 1 800 €, avec conservation des mentions HT/TTC et des dates. Le stock éditorial, les modèles et les circuits de publication ont reçu la même correction. Voir le rapport `rental-price-correction-2026-12-01.json` pour les contrôles de cette intervention. L’état antérieur demeure consultable dans l’historique Git.
 
 ## Compréhension par les moteurs
 
