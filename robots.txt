@@ -1,9 +1,11 @@
 User-agent: *
 Allow: /
 Disallow: /validation-seo.html
+Disallow: /validation-seo/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /validation-seo.html
+Disallow: /validation-seo/
 
 Sitemap: https://florentine-sur-seine.fr/sitemap.xml

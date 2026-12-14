@@ -71,3 +71,19 @@ body.f-legacy{background:linear-gradient(160deg,var(--night),var(--deep))!import
 .occasion-nav {display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-block:32px}
 .occasion-nav a {border:1px solid #67828c;border-radius:28px;padding:12px 20px;color:#e0edea;text-decoration:none}
 .occasion-nav a:hover,.occasion-nav a:focus-visible {background:#d9ebe9;color:#10202a}
+
+.responsive-photo {display:contents}
+.f-legacy .content-page {overflow-wrap:anywhere}
+.f-legacy .content-page a:focus-visible, .project-links a:focus-visible {
+  outline:3px solid #e6f4ff;outline-offset:4px
+}
+.project-links {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:20px;margin-block:36px 12px;padding:24px 0;border-block:1px solid var(--line)
+}
+.project-links a:not(.btn) {color:#dae9ef;text-underline-offset:4px}
+.project-links a.btn {color:#0b141d}
+@media(max-width:700px) {
+  .project-links {flex-direction:column;text-align:center}
+  .f-legacy main.content-page h1 {font-size:clamp(2rem,8vw,2.5rem);text-wrap:balance}
+}

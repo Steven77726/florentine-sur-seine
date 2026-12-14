@@ -30,8 +30,11 @@ function valid(){validateDate();validatePhone();return form.reportValidity()}
 date.addEventListener('invalid',validateDate);
 date.addEventListener('input',()=>date.setCustomValidity(''));
 function message(){const entries=Array.from(new FormData(form).entries()).filter(([k,v])=>!k.startsWith('_')&&String(v).trim()).map(([k,v])=>k+' : '+String(v).trim());if(!date.value)entries.push('Date : à définir');return 'Bonjour, je souhaite un devis de privatisation.\n\n'+entries.join('\n')+'\n\nMerci de me confirmer les disponibilités et les prestations.'}
+function signal(action){
+ if(typeof CustomEvent==='function')document.dispatchEvent(new CustomEvent('florentine:contact',{detail:{action}}));
+}
 let sending=false;
-form.addEventListener('submit',e=>{e.preventDefault();if(sending||!valid())return;document.getElementById('quote-status').textContent='Votre message est prêt. Relisez-le et envoyez-le dans WhatsApp.';location.assign('https://wa.me/33663659679?text='+encodeURIComponent(message()))});
+form.addEventListener('submit',e=>{e.preventDefault();if(sending||!valid())return;document.getElementById('quote-status').textContent='Votre message est prêt. Relisez-le et envoyez-le dans WhatsApp.';signal('quote_whatsapp_open');location.assign('https://wa.me/33663659679?text='+encodeURIComponent(message()))});
 const emailButton=document.getElementById('quote-email-button');
 emailButton?.addEventListener('click',async()=>{
  if(sending||!valid())return;
@@ -57,6 +60,7 @@ emailButton?.addEventListener('click',async()=>{
    throw new Error('Email submission not confirmed');
   }
   status.textContent='Mail envoyé !';
+  signal('quote_email_accepted');
  }catch(error){
   status.textContent='L’envoi n’a pas pu être confirmé. Vos informations sont conservées. Vous pouvez réessayer ou continuer sur WhatsApp.';
  }finally{
