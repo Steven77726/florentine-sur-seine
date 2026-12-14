@@ -1,3 +1,4 @@
+import {checkTopic} from '../editorial-review.mjs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
@@ -23,7 +24,7 @@ assert.equal(articleGraph({url:ORIGIN+'/blog/historical.html',title:'Historique'
 const source=readFileSync(new URL('../validation-seo.html',import.meta.url),'utf8');
 assert(source.includes('import {articleGraph, serializeGraph} from "/structured-data.mjs"'));
 const build=source.slice(source.indexOf('    function buildArticleHtml('),source.indexOf('    async function loadStoreFromGitHub'));
-const context={articleGraph,serializeGraph,normalizeRentalArticle,formatFrenchDate:x=>x,
+const context={checkTopic,articleGraph,serializeGraph,normalizeRentalArticle,formatFrenchDate:x=>x,
   choosePhotoForCategory:()=>'/images/peniche-grand-salon.jpg',
   esc:x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
 vm.createContext(context);vm.runInContext(build,context);
@@ -71,3 +72,10 @@ storage['blog.html']='';
 await context.publishBatch(['one']);
 assert.equal(writes,1);
 console.log('PASS: manual publication, journal, sitemap and draft isolation with mocked GitHub.');
+
+const sample='<h2><a href="/blog/deja.html">Comment préparer le repas de mariage en hiver</a></h2>';
+assert.throws(()=>checkTopic({slug:'autre',h1Title:'Comment préparer le repas de mariage en hiver ?'},sample),/déjà publié/);
+assert.throws(()=>checkTopic({slug:'nouveau',h1Title:'Préparer le repas de mariage en hiver'},sample,()=>false),/suspendue/);
+checkTopic({slug:'deja',h1Title:'Comment préparer le repas de mariage en hiver'},sample);
+assert(source.includes(readFileSync(new URL('./intentions.json',import.meta.url),'utf8').trim()));
+console.log('PASS: doublon refusé, sujet proche soumis à relecture, URL existante préservée.');

@@ -23,7 +23,7 @@ for (const model of models) {
   const extra=[];
   const collection=['index.html','peniches.html'].includes(model.path);
   const dedicated=venues.find(v=>v.url===model.url);
-  const commercial=['mariage-peniche-boulogne.html','anniversaire-fete-peniche.html','seminaire-soiree-entreprise-boulogne.html'].includes(model.path);
+  const commercial=['bar-bat-mitsva-boulogne.html','mariage-peniche-boulogne.html','anniversaire-fete-peniche.html','seminaire-soiree-entreprise-boulogne.html'].includes(model.path);
   const general=model.path==='privatisation.html';
   const related=(collection || general)?venues:dedicated?[dedicated]:commercial?[venues[0]]:[];
   for (const venue of related) extra.push({...venue},rental(venue));

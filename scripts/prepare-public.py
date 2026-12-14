@@ -1,6 +1,6 @@
 """Normalise les exports validés du journal et les photos, sans publier de brouillon."""
 from pathlib import Path
-import re
+import re, json
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +12,12 @@ venues = {
     'alize': ('alize-paris-bercy', 'Alizé à Paris-Bercy'),
     'florentine': ('florentine-boulogne', 'Florentine à Boulogne-Billancourt')
 }
+
+
+rules = json.loads((ROOT / "scripts/intentions.json").read_text())
+
+def primary(slug):
+    return next((f'/{path}.html', label) for pattern,path,label in rules if re.search(pattern,slug))
 
 
 def actions(slug):
@@ -53,6 +59,13 @@ def article(s, slug):
             a = f'<a class="content-button" href="/{name}.html">'
             s = re.sub(re.escape(a)+r'[^<]*</a>', a+label+'</a>', s)
         s = s.replace('</main>', actions(slug)+'</main>')
+    target, label = primary(slug)
+    if target.endswith('mitsva-boulogne.html'):
+        s = s.replace('href="/anniversaire-fete-peniche.html">Anniversaires et bar-mitsva',f'href="{target}">{label}')
+        s = s.replace('href="/devis-peniche.html?peniche=florentine">Demander un devis', 'href="/devis-peniche.html?peniche=florentine&amp;occasion=mitsva">Demander un devis')
+    main = s.split('<main',1)[1].split('</main>',1)[0]
+    if f'href="{target}"' not in main:
+        s = s.replace('<nav class="project-links"',f'<p class="related-occasion"><a href="{target}">{label}</a></p><nav class="project-links"')
     return s
 
 
@@ -90,6 +103,18 @@ def prepare(p):
             if slug in p.name:
                 msg = quote('Bonjour, je souhaite organiser une visite de la péniche '+label+'.')
                 s = re.sub(r'(<a id="florentine-whatsapp"[^>]+href="https://wa.me/33663659679[?]text=)[^"]+',lambda m:m[1]+msg,s)
+    if 'class="f-header"' in s:
+        s = s.replace('florentine.css?v=geo1','florentine.css?v=p2').replace('florentine.js?v=geo1','florentine.js?v=p2').replace('devis-intelligent.js?v=geo1','devis-intelligent.js?v=p2')
+        s = s.replace('src="/logo-florentine.png?v=transparent-20261127" width=', 'src="/logo-florentine.png?v=transparent-20261127" srcset="/images/logo-160.webp 1x, /images/logo-256.webp 2x" width=')
+    if p.name in ('index.html','peniches.html','privatisation.html'):
+        # Keep the wide hero source intact. Smaller candidates for cards lower on the page.
+        def card(m):
+            return m[1]+m[2]+'-540.webp 540w, '+m[2]+'-900.webp 900w'
+        s = re.sub(r'((?:<div class="venue-photo"><a [^>]+>|<figure class="feature-picture">)<picture class="responsive-photo"><source type="image/webp" srcset=")(/images/peniche-(?:salon-panoramique|grand-salon))-900.webp 900w',card,s)
+    if p.name == 'bar-bat-mitsva-boulogne.html' or (p.parent.name == 'blog' and 'mitsva' in p.stem):
+        s = s.replace('href="/devis-peniche.html"', 'href="/devis-peniche.html?peniche=florentine&amp;occasion=mitsva"')
+        s = re.sub(r'<a href="/anniversaire-fete-peniche.html">[^<]*[Mm]itsva[^<]*</a>',
+                   '<a href="/bar-bat-mitsva-boulogne.html">Bar et bat-mitsva sur la Seine</a>', s)
     if s != original:
         p.write_text(s)
 
