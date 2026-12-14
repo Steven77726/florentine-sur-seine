@@ -35,3 +35,39 @@ body.f-legacy{background:linear-gradient(160deg,var(--night),var(--deep))!import
  
 /* Full-width quote action after removing the public call link. */
 @media(max-width:800px){.f-mobile-contact{grid-template-columns:1fr}}
+
+/* Keep the visit link in the document flow outside the mobile action bar. */
+@media screen {
+  body #florentine-whatsapp {
+    position:static; width:fit-content; max-width:94%; height:auto;
+    padding:12px 20px; margin:16px auto 28px; gap:12px;
+    background:#12463d; border-radius:32px; text-decoration:none;
+  }
+  #florentine-whatsapp .f-whatsapp-label {
+    position:static; padding:0; background:none; box-shadow:none; white-space:normal;
+  }
+  #florentine-whatsapp svg {width:26px;height:26px}
+}
+@media screen and (max-width:800px) {
+  .has-mobile-contact .f-mobile-contact {padding-right:80px}
+  .has-mobile-contact #florentine-whatsapp {
+    position:fixed; right:16px; bottom:calc(10px + env(safe-area-inset-bottom));
+    margin:0; width:46px; height:46px; padding:0; background:#087954;
+  }
+  .has-mobile-contact #florentine-whatsapp .f-whatsapp-label {display:none}
+  html {scroll-padding-block:90px}
+}
+.content-page nav.privatisation-tabs {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+  padding:0;background:transparent;border:none;gap:6px
+}
+.content-page nav.privatisation-tabs .priv-tab {
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:46px;padding:8px;font:500 14px/1.3 Arial,sans-serif;
+}
+@media(min-width:950px){
+  .content-page nav.privatisation-tabs {grid-template-columns:repeat(4,1fr)}
+}
+.occasion-nav {display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-block:32px}
+.occasion-nav a {border:1px solid #67828c;border-radius:28px;padding:12px 20px;color:#e0edea;text-decoration:none}
+.occasion-nav a:hover,.occasion-nav a:focus-visible {background:#d9ebe9;color:#10202a}
