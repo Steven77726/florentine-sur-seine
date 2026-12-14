@@ -22,8 +22,9 @@ document.addEventListener?.('click', event => {
 });
 const menu=document.querySelector('.f-menu');
 if(menu){document.addEventListener('click',e=>{if(!e.target.closest('.f-menu'))menu.open=false});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.open=false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})}
-const parisDate=()=>{const d=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return `${d.year}-${d.month}-${d.day}`};
-const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+let dayFormat, currencyFormat;
+const parisDate=()=>{const d=Object.fromEntries((dayFormat ??= new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'})).formatToParts(new Date()).map(p=>[p.type,p.value]));return `${d.year}-${d.month}-${d.day}`};
+const money=n=>(currencyFormat ??= new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0})).format(n);
 for(const form of document.querySelectorAll('[data-estimate]')){
  const date=form.querySelector('[name=date]'),output=form.querySelector('[data-estimate-price]'),description=form.querySelector('[data-estimate-description]'),quote=form.querySelector('[data-estimate-quote]'),error=form.querySelector('[data-estimate-error]');date.min=parisDate();
  function update(){const slot=form.querySelector('[name=slot]:checked').value;const validDate=date.value&&date.value>=parisDate();const peak=validDate&&[4,5,6].includes(new Date(date.value+'T12:00:00Z').getUTCDay());const price=slot==='journee'?(peak?2000:1800):(peak?2800:2500);output.textContent=(validDate?'':'Dès ')+money(price);description.textContent=(slot==='journee'?'Location en journée':'Location en soirée')+' · hors options';error.textContent=date.value&&!validDate?'Choisissez une date à partir d’aujourd’hui.':'';const p=new URLSearchParams({peniche:'florentine',creneau:slot});if(validDate)p.set('date',date.value);quote.href='/devis-peniche.html?'+p.toString();quote.textContent=validDate?'Demander cette date':'Demander un devis';}
