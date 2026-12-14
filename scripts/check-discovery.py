@@ -1,0 +1,57 @@
+"""Check the published sitemap and internal navigation without network access."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+
+root = Path(__file__).resolve().parents[1]
+origin = 'https://florentine-sur-seine.fr/'
+urls = [e.text for e in ElementTree.parse(root / 'sitemap.xml').iterfind('.//{*}loc')]
+assert len(urls) == len(set(urls)), 'URL en double'
+assert 'Sitemap: ' + origin + 'sitemap.xml' in (root / 'robots.txt').read_text()
+
+
+class Page(HTMLParser):
+    def __init__(self, url):
+        super().__init__()
+        self.ids = set()
+        self.links = []
+        self.canonicals = []
+        self.url = url
+        assert url.startswith(origin)
+        self.feed((root / (url[len(origin):] or 'index.html')).read_text())
+        assert self.canonicals == [url], url
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if 'id' in a:
+            self.ids.add(a['id'])
+        if tag == 'link' and a.get('rel') == 'canonical':
+            self.canonicals.append(a['href'])
+        if tag == 'meta' and a.get('name') == 'robots':
+            assert 'noindex' not in a['content'].lower(), self.url
+        if tag == 'a' and a.get('href'):
+            self.links.append(urljoin(self.url, a['href']))
+
+
+pages = {url: Page(url) for url in urls}
+pending = [origin]
+seen = set()
+while pending:
+    url = pending.pop()
+    if url in seen:
+        continue
+    seen.add(url)
+    for link in pages[url].links:
+        if not link.startswith(origin):
+            continue
+        parts = urlsplit(link)
+        path = parts.path.lstrip('/') or 'index.html'
+        assert (root / path).exists(), (url, link)
+        target = origin + ('' if path == 'index.html' else path)
+        if target in pages:
+            if parts.fragment:
+                assert parts.fragment in pages[target].ids, (url, link)
+            pending.append(target)
+assert seen == set(urls), set(urls) - seen
+print(len(seen), 'pages accessibles depuis l’accueil, canoniques et ancres vérifiées.')
