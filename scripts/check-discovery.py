@@ -67,3 +67,20 @@ for url in articles:
     assert 'class="f-header"' in source and 'class="project-links"' in main, url
     assert '/devis-peniche.html' in main and 'wa.me/33663659679' in main, url
 print(len(articles), 'articles au journal, dans le sitemap et avec liens de contact.')
+
+# Compare the primary link in the article itself, independently of the global menu.
+import json, re
+rules = json.loads((root / 'scripts/intentions.json').read_text())
+for url in articles:
+    file = root / url[len(origin):]
+    main = file.read_text().split('<main',1)[1].split('</main>',1)[0]
+    primary = next(path for pattern,path,_ in rules if re.search(pattern,file.stem))
+    assert f'href="/{primary}.html"' in main, (url, primary)
+for url in urls:
+    file = root / (url[len(origin):] or 'index.html')
+    for srcset in re.findall(r'srcset="([^"]+)"',file.read_text()):
+        for value in srcset.split(','):
+            src = value.strip().split()[0]
+            if src.startswith('/images/'):
+                assert (root/src[1:]).is_file(), (url,src)
+print("Liens thématiques et variantes d’images vérifiés.")

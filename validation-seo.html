@@ -271,6 +271,7 @@
   </div>
 
   <script type="module">
+    import {checkTopic} from "/editorial-review.mjs";
     import {articleGraph, serializeGraph} from "/structured-data.mjs";
     import {normalizeRentalArticle} from "/rental-price-policy.mjs";
     const REPO = 'Steven77726/florentine-sur-seine';
@@ -370,6 +371,19 @@
         const pHtml = (sec.paragraphs || []).map(p => '<p>' + p + '</p>').join('');
         return '<section><h2>' + esc(sec.heading) + '</h2>' + pHtml + '</section>';
       }).join('');
+      const rules = [
+ ["mitsva|mitzva", "bar-bat-mitsva-boulogne", "Bar et bat-mitsva à Boulogne"],
+ ["mistinguett", "privatisation-peniche-mistinguett-paris-bercy", "Mistinguett à Paris-Bercy"],
+ ["alize|150-personnes", "privatisation-peniche-alize-paris-bercy", "Alizé à Paris-Bercy"],
+ ["anniversaire-mariage", "anniversaire-fete-peniche", "Anniversaires sur la Seine"],
+ ["mariage|fiancailles|vin-honneur", "mariage-peniche-boulogne", "Mariage à Boulogne"],
+ ["entreprise|convention|assemblee-generale|conference|formation|reunion|seminaire|afterwork|recrutement|showroom|atelier|kick-off|collaborateurs|produit|team-building|affaires|clients|remise-prix|journee-etude", "seminaire-soiree-entreprise-boulogne", "Séminaires et soirées d’entreprise"],
+ ["anniversaire", "anniversaire-fete-peniche", "Anniversaires à Boulogne"],
+ ["visite-peniche-boulogne|location-salle-boulogne", "privatisation-peniche-florentine-boulogne", "Florentine à Boulogne"],
+ ["cocktail-debout|visiter-peniche|compar", "peniches", "Comparer les trois péniches"],
+ [".*", "privatisation", "Préparer une privatisation"]
+];
+      const [,landing,label] = rules.find(([pattern])=>new RegExp(pattern).test(article.slug));
       const ctaTarget = article.cta?.href || '/devis-peniche.html';
       const ctaHref = esc(['/le-concept.html','/carte.html','/privatisation.html'].includes(ctaTarget) ? '/devis-peniche.html' : ctaTarget);
       const ctaText = esc(article.cta?.text || 'Demander un devis personnalisé');
@@ -388,8 +402,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/stable-navigation.css?v=20261122f">
-  <link rel="stylesheet" href="/florentine.css?v=geo1">
-  <script defer src="/florentine.js?v=geo1"><\/script>
+  <link rel="stylesheet" href="/florentine.css?v=p2">
+  <script defer src="/florentine.js?v=p2"><\/script>
   <link rel="canonical" href="${canonicalUrl}">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="article">
@@ -401,7 +415,7 @@
 </head>
 <body class="f-legacy">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <header class="f-header"><div class="container f-header-inner"><a class="f-brand" href="/" aria-label="Florentine sur Seine, accueil"><img src="/logo-florentine.png?v=transparent-20261127" width="512" height="512" alt="Florentine sur Seine"></a><nav class="f-nav" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/peniches.html">Nos péniches</a><a href="/photos.html">Photos</a><a href="/privatisation.html">Privatisation</a><a href="/blog.html" aria-current="page">Le journal</a></nav><div class="f-header-actions"><a class="btn" href="/devis-peniche.html"><span class="header-long">Demander un devis</span><span class="header-short">Devis</span></a><details class="f-menu"><summary>Menu <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></summary><nav class="f-menu-links" aria-label="Navigation mobile"><a href="/">Accueil</a><a href="/peniches.html">Nos péniches</a><a href="/photos.html">Photos</a><a href="/privatisation.html">Privatisation</a><a href="/blog.html" aria-current="page">Le journal</a><a href="/devis-peniche.html">Devis</a></nav></details></div></div></header>
+  <header class="f-header"><div class="container f-header-inner"><a class="f-brand" href="/" aria-label="Florentine sur Seine, accueil"><img src="/logo-florentine.png?v=transparent-20261127" srcset="/images/logo-160.webp 1x, /images/logo-256.webp 2x" width="512" height="512" alt="Florentine sur Seine"></a><nav class="f-nav" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/peniches.html">Nos péniches</a><a href="/photos.html">Photos</a><a href="/privatisation.html">Privatisation</a><a href="/blog.html" aria-current="page">Le journal</a></nav><div class="f-header-actions"><a class="btn" href="/devis-peniche.html"><span class="header-long">Demander un devis</span><span class="header-short">Devis</span></a><details class="f-menu"><summary>Menu <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></summary><nav class="f-menu-links" aria-label="Navigation mobile"><a href="/">Accueil</a><a href="/peniches.html">Nos péniches</a><a href="/photos.html">Photos</a><a href="/privatisation.html">Privatisation</a><a href="/blog.html" aria-current="page">Le journal</a><a href="/devis-peniche.html">Devis</a></nav></details></div></div></header>
   <main class="content-page" id="contenu">
     <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/blog.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page">${esc(article.h1Title)}</span></nav>
     <header class="page-heading">
@@ -419,9 +433,10 @@
         <h2 style="margin:0 0 12px;">Florentine sur Seine : notre adresse signature</h2>
         <p>Deux salons vitrés, son et lumière, jusqu’à 80 personnes assises ou 180 en cocktail selon configuration. Découvrez <a href="/privatisation-peniche-florentine-boulogne.html">Florentine à Boulogne</a>, ou comparez avec <a href="/privatisation-peniche-mistinguett-paris-bercy.html">Mistinguett</a> et <a href="/privatisation-peniche-alize-paris-bercy.html">Alizé</a> à Paris-Bercy. Les prix et disponibilités restent à confirmer par devis.</p>
       </aside>
+      <p class="related-occasion"><a href="/${landing}.html">${label}</a></p>
       <nav class="project-links" aria-label="Préparer votre événement">
         ${ctaHref !== '/devis-peniche.html' ? '<a href="' + ctaHref + '">' + ctaText + '</a>' : '<a href="/peniches.html">Comparer les trois péniches</a>'}
-        <a class="btn" href="/devis-peniche.html">Demander un devis</a>
+        <a class="btn" href="/devis-peniche.html${landing.startsWith('bar-bat-') ? '?peniche=florentine&amp;occasion=mitsva' : ''}">Demander un devis</a>
         <a href="https://wa.me/33663659679?text=${visit}">Demander une visite sur WhatsApp</a>
       </nav>
       <div class="article-end"><a href="/blog.html">Tous les articles</a></div>
@@ -546,6 +561,7 @@
           if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(art.slug)) throw new Error('Adresse d’article à vérifier.');
           const relPath = '/blog/' + art.slug + '.html';
           if (treeItems.some(item => item.path === relPath.slice(1))) throw new Error('Deux articles ont la même adresse.');
+          checkTopic(art, blogHtml);
           const fullHtml = buildArticleHtml(art, publishDateISO);
 
           treeItems.push({

@@ -8,6 +8,10 @@ if(contactPhone&&phoneField&&phoneInput){
 }
 const params=new URLSearchParams(location.search),known={florentine:'Florentine sur Seine',mistinguett:'Mistinguett',alize:'Alizé'};
 if(known[params.get('peniche')])boat.value=known[params.get('peniche')];
+if(params.get('occasion')==='mitsva'){
+ const eventField=form.querySelector('#q-event');
+ if(eventField && !eventField.value)eventField.value='Bar-mitsva / Bat-mitsva';
+}
 const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
 const d=Object.fromEntries(parts.map(p=>[p.type,p.value]));const today=d.year+'-'+d.month+'-'+d.day;date.min=today;date.max='9999-12-31';
 if(/^\d{4}-\d{2}-\d{2}$/.test(params.get('date')||'')&&params.get('date')>=today)date.value=params.get('date');
