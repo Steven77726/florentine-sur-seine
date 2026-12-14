@@ -32,9 +32,13 @@ for (const model of models) {
     description:'Anniversaire, mariage, soirée privée ou événement d’entreprise sur Florentine, Mistinguett ou Alizé.',
     url:ORIGIN+'/privatisation.html',provider:ref(PUBLISHER_ID),brand:ref(ORGANIZATION_ID),
     areaServed:['Paris','Boulogne-Billancourt']});
+  if (general || collection) extra.push({
+    '@type':'ItemList','@id':model.url+'#peniches',name:'Péniches à Paris et Boulogne-Billancourt',
+    itemListElement:venues.map((v,i)=>({'@type':'ListItem',position:i+1,item:ref(v['@id'])}))
+  });
   if (commercial) extra.push({'@type':'Service','@id':model.url+'#service',name:model.name,
     description:model.description,url:model.url,provider:ref(PUBLISHER_ID),brand:ref(ORGANIZATION_ID),
-    availableChannel:{'@type':'ServiceChannel',serviceUrl:ORIGIN+'/devis-peniche.html',serviceLocation:ref(venues[0]['@id'])}});
+    areaServed:'Boulogne-Billancourt',availableChannel:{'@type':'ServiceChannel',serviceUrl:ORIGIN+'/devis-peniche.html',serviceLocation:ref(venues[0]['@id'])}});
   // Options are explicitly provisional and carry no invented price or certification.
   if (model.text.includes('Une prestation avec bartender confirmé')) {
     for (const [slug,name,description] of [

@@ -89,6 +89,8 @@ def inspect(path):
             post['image'] = urljoin(canon, metas['og:image'])
     trail = next((n for n in existing if 'BreadcrumbList' in types(n)), {})
     crumbs = [{'name':n['name'], 'url':n['item']} for n in trail.get('itemListElement', [])]
+    if crumbs and crumbs[-1]['url'] == canon:
+        crumbs[-1]['name'] = title
     if not crumbs and canon != ORIGIN + '/':
         crumbs = [{'name':'Accueil','url':ORIGIN + '/'}]
         if is_post: crumbs.append({'name':'Blog','url':ORIGIN + '/blog.html'})
