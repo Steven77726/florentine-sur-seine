@@ -35,3 +35,39 @@ for(const type of ['Organization','WebSite','WebPage','BlogPosting','BreadcrumbL
 assert.equal(generated['@graph'].find(n=>n['@type']==='BlogPosting').datePublished,'2026-12-01');
 assert.equal(generated['@graph'].find(n=>n['@type']==='BlogPosting').dateModified,'2026-12-01');
 console.log('PASS: shared graph, safe JSON-LD serialization, factual FAQ extraction, real future-article template.');
+
+// Both manual entry points must publish the same theme, with no network in CI.
+assert.equal(source,readFileSync(new URL('../validation-seo/index.html',import.meta.url),'utf8'));
+for(const marker of ['class="f-header"','class="project-links"','</picture>','wa.me/33663659679','/devis-peniche.html','/florentine.css'])assert(html.includes(marker),marker);
+const batch=source.slice(source.indexOf('    async function publishBatch('),source.indexOf("    $('#publishAllTop').onclick"));
+const storage={
+ 'blog.html':readFileSync(new URL('../blog.html',import.meta.url),'utf8'),
+ 'sitemap.xml':readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8'),
+ 'editorial-studio/data/editorial-store.json':JSON.stringify({logs:[],articles:[
+  {id:'one',slug:'test-local-unique',status:'brouillon',h1Title:'Titre',seoTitle:'Titre',lead:'Texte',metaDescription:'Description'},
+  {id:'two',slug:'autre-local',status:'brouillon'}]})
+};
+let writes=0, items=[],status;
+Object.assign(context,{
+ isBusy:false, render(){}, showStatus:s=>{status=s}, utf8Decode:x=>x,getParisDateISO:()=> '2026-12-01',
+ ghApi:async(path,method,data)=>{
+   if(path.startsWith('/contents/'))return {content:storage[path.slice(10).split('?')[0]]};
+   if(!method)return {object:{sha:'head'},tree:{sha:'base'}};
+   if(path==='/git/trees')items=data.tree;
+   if(method==='PATCH'){assert.equal(data.force,false);writes++}
+   return {sha:'local'};
+ }
+});
+vm.runInContext(batch,context);
+assert.equal(writes,0);
+await context.publishBatch(['one']);
+assert.equal(writes,1,status);
+const files=Object.fromEntries(items.map(i=>[i.path,i.content]));
+assert(files['blog/test-local-unique.html'].includes('class="project-links"'));
+assert(files['blog.html'].includes('href="/blog/test-local-unique.html"'));
+assert(files['sitemap.xml'].includes('<loc>'+ORIGIN+'/blog/test-local-unique.html</loc>'));
+assert.equal(JSON.parse(files['editorial-studio/data/editorial-store.json']).articles[1].status,'brouillon');
+storage['blog.html']='';
+await context.publishBatch(['one']);
+assert.equal(writes,1);
+console.log('PASS: manual publication, journal, sitemap and draft isolation with mocked GitHub.');
