@@ -6,7 +6,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 journal = ROOT / 'blog.html'
 header = re.search(r'<header class="f-header".*?</header>', journal.read_text(), re.S)[0]
-assets = '<link rel="stylesheet" href="/florentine.css?v=geo1"><script defer src="/florentine.js?v=geo1"></script>'
+assets = '<link rel="stylesheet" href="/florentine.css?v=geo1"><script defer src="/florentine.js?v=20270102-source"></script>'
 venues = {
     'mistinguett': ('mistinguett-paris-bercy', 'Mistinguett à Paris-Bercy'),
     'alize': ('alize-paris-bercy', 'Alizé à Paris-Bercy'),
@@ -79,9 +79,9 @@ def prepare(p):
         s = s.replace('<article><h2><a href="https://florentine-sur-seine.fr/blog/', '<article class="blog-entry"><h2><a href="/blog/')
     s = re.sub(r'(<a class="skip-link"[^>]*>Aller au contenu</a>)\s*\1',r'\1',s)
     s = s.replace('florentine.css?v=20261128-contact-prive','florentine.css?v=geo1')
-    s = s.replace('devis-intelligent.js?v=20261128-no-public-phone','devis-intelligent.js?v=geo1')
+    s = s.replace('devis-intelligent.js?v=20261128-no-public-phone','devis-intelligent.js?v=20270102-source')
     s = re.sub(r'(?<!sizes="100vw">)<img src="/(images/[^"]+)\.jpg"[^>]*>',picture,s)
-    s = s.replace('florentine.js?v=20261128-contact-prive','florentine.js?v=geo1')
+    s = s.replace('florentine.js?v=20261128-contact-prive','florentine.js?v=20270102-source')
     if p.parent.name == 'blog' and 'class="project-links"' in s:
         # The contextual visit link already provides this action.
         s = re.sub(r'<a id="florentine-whatsapp".*?</a>', '', s, flags=re.S)

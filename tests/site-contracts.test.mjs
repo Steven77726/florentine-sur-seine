@@ -24,7 +24,7 @@ test('the chosen date and slot are carried into the quote, and a past date canno
  const e=estimator();e.date.value='2026-12-03';e.setSlot('soiree');e.events.input();const url=new URL(e.quote.href,'https://florentine-sur-seine.fr');assert.equal(url.searchParams.get('peniche'),'florentine');assert.equal(url.searchParams.get('date'),'2026-12-03');assert.equal(url.searchParams.get('creneau'),'soiree');
  e.date.value='2026-11-01';e.events.input();assert.match(e.error.textContent,/aujourd’hui/);assert.equal(new URL(e.quote.href,'https://florentine-sur-seine.fr').searchParams.has('date'),false);e.events.submit({preventDefault(){}});assert.equal(e.location.href,undefined);assert.equal(e.date.reported,true);
 });
-function quoteForm(){
+function quoteForm(sourceCode=''){
  const src=fs.readFileSync(new URL('../devis-intelligent.js',import.meta.url),'utf8');
  const fields={'#q-boat':{value:'À conseiller'},'#q-date':{value:'',setCustomValidity(v){this.error=v},addEventListener(){}},'#q-slot':{value:'À définir'},'#q-email':{value:'test@example.invalid',required:false}};
  let valid=false;const events={},requests=[];
@@ -32,10 +32,11 @@ function quoteForm(){
  const form={querySelector:s=>fields[s],reportValidity:()=>valid&&!fields['#q-date'].error&&(!fields['#q-email'].required||Boolean(fields['#q-email'].value)),addEventListener:(k,v)=>events[k]=v};
  const email={href:'mailto:contact@florentine-sur-seine.fr',addEventListener(k,fn){this.click=fn}},status={};
  const location={search:'?peniche=alize&creneau=soiree',assign(v){this.target=v}};
- const document={getElementById:id=>({'smart-quote':form,'quote-email-button':email,'quote-status':status,'q-contact-email':emailChoice}[id])};
- class FormData{entries(){return [['Nom','Test local'],['email',fields['#q-email'].value],['Événement','Anniversaire'],['Nombre d’invités','80'],['Péniche',fields['#q-boat'].value],['Date souhaitée',fields['#q-date'].value],['Créneau',fields['#q-slot'].value],['Description du projet','Cocktails & DJ ?']][Symbol.iterator]()}}
+ const origin={value:'Site Florentine'};
+ const document={documentElement:{dataset:{contactSource:sourceCode}},getElementById:id=>({'smart-quote':form,'quote-email-button':email,'quote-status':status,'q-contact-email':emailChoice,'quote-origin':origin}[id])};
+ class FormData{entries(){return [['Provenance',origin.value],['Nom','Test local'],['email',fields['#q-email'].value],['Événement','Anniversaire'],['Nombre d’invités','80'],['Péniche',fields['#q-boat'].value],['Date souhaitée',fields['#q-date'].value],['Créneau',fields['#q-slot'].value],['Description du projet','Cocktails & DJ ?']][Symbol.iterator]()}}
  const fetch=(...args)=>{requests.push(args);throw Error('Network requests must not be used by the direct email form')};
- vm.runInNewContext(src,{document,location,FormData,Intl,Date,URLSearchParams,encodeURIComponent,fetch});
+ vm.runInNewContext(src,{document,location,FormData,Intl,Date,URL,URLSearchParams,encodeURIComponent,fetch});
  const clickEmail=()=>{const e={prevented:false,preventDefault(){this.prevented=true}};email.click(e);return e;};
  return {fields,events,email,status,location,requests,form,emailChoice,clickEmail,setValid:v=>valid=v};
 }
@@ -68,4 +69,29 @@ test('public quote links instruct the visitor to send the prepared message and d
  const html=fs.readFileSync(new URL('../devis-peniche.html',import.meta.url),'utf8');
  assert.match(html,/<a class="btn secondary" id="quote-email-button" href="mailto:contact@florentine-sur-seine\.fr/);
  assert.match(html,/Vérifiez le message puis appuyez sur « Envoyer »/);assert.doesNotMatch(html,/formsubmit\.co/);
+});
+
+function acquisitionPage(search='',referrer=''){
+ const location=new URL('https://florentine-sur-seine.fr/'+search);
+ const original=['/devis-peniche.html?peniche=florentine','/blog.html','#tarifs','/confidentialite.html','https://wa.me/33781660629?text=Bonjour','https://unrelated.example/path'];
+ const links=original.map(href=>({href,getAttribute(name){return name==='href'?this.href:null}}));
+ const document={referrer,documentElement:{dataset:{}},getElementById:()=>null,querySelector:()=>null,querySelectorAll:s=>s==='a[href]'?links:[],createElement:()=>({setAttribute(){}}),body:{appendChild(){}}};
+ vm.runInNewContext(source,{document,location,URL,URLSearchParams,Intl,Date});
+ return {links,source:document.documentElement.dataset.contactSource};
+}
+test('recognized acquisition channel follows links and can be included in the prepared email without requests',()=>{
+ const p=acquisitionPage('?utm_source=instagram','https://www.google.fr/');
+ assert.equal(p.source,'instagram');
+ assert.equal(p.links[0].href,'/devis-peniche.html?peniche=florentine&utm_source=instagram');
+ assert.equal(p.links[1].href,'/blog.html?utm_source=instagram');
+ assert.equal(p.links[2].href,'#tarifs');assert.equal(p.links[3].href,'/confidentialite.html');
+ assert.match(new URL(p.links[4].href).searchParams.get('text'),/Provenance : Instagram/);
+ assert.equal(p.links[5].href,'https://unrelated.example/path');
+ const q=quoteForm('instagram');q.setValid(true);q.clickEmail();assert.match(new URL(q.email.href).searchParams.get('body'),/Provenance : Instagram/);
+});
+test('Google Business links keep their distinct source, recognized search referrals work, unrecognized sources are not copied',()=>{
+ assert.equal(acquisitionPage('?utm_source=google-business').source,'google-business');
+ assert.equal(acquisitionPage('','https://www.google.fr/search?q=peniche').source,'google');
+ assert.equal(acquisitionPage('?utm_source=private-message','https://unrelated.example/abc').source,undefined);
+ assert.equal(acquisitionPage('?utm_source=private-message','https://unrelated.example/abc').links[0].href,'/devis-peniche.html?peniche=florentine');
 });

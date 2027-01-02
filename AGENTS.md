@@ -2,7 +2,7 @@
 
 ## Objectif commercial
 Développer le trafic organique **qualifié** et les demandes de privatisation pour **https://florentine-sur-seine.fr/**. Florentine sur Seine présente trois péniches :
-- **Florentine sur Seine**, Boulogne-Billancourt (52 quai du Point du Jour, 92100), **notre coup de cœur / adresse signature à mettre en avant** dans la rubrique blog et les contenus adaptés. Il s'agit d'un choix éditorial de la marque, pas d'un avis tiers ou d'une note Google.
+- **Florentine sur Seine**, Boulogne-Billancourt (52 quai du Point du Jour, 92100), également connue sous le nom de **péniche Aurore**, **notre coup de cœur / adresse signature à mettre en avant** dans la rubrique blog et les contenus adaptés. Il s'agit d'un choix éditorial de la marque, pas d'un avis tiers ou d'une note Google.
 - **Mistinguett**, secteur Paris-Bercy / port de la Râpée, deux niveaux, surface annoncée 340 m², 80 couverts assis ; renseignements et prix sur devis.
 - **Alizé**, secteur Paris-Bercy / port de la Râpée, surface annoncée 450 m², 170 places assises, rooftop aménagé ; prix sur devis. Ne pas annoncer comme certaine une jauge cocktail non confirmée.
 
@@ -23,6 +23,7 @@ La cadence de trois n'est PAS un objectif de volume inconditionnel. Si seulement
 - **Prix affichés de location Florentine** : dimanche–mercredi **1 800 € journée / 2 700 € soirée** ; jeudi–samedi **2 000 € journée / 3 000 € soirée**, sous réserve de devis et de disponibilité, options supplémentaires non incluses. Calendrier indicatif, **pas** un planning de disponibilité en temps réel.
 - Options sur devis : bartender confirmé et bar à cocktails au tarif par personne ; prestataires food casher possibles à étudier. **Momento** (pizzas/antipasti) et **LAKAM** (carné/burgers) sont des pistes, pas des partenariats contractualisés. Ne jamais garantir leur disponibilité ni une certification sans vérification. Ne pas mélanger offres lactées et carnées.
 - **Formulaire de devis** : `/devis-peniche.html`, WhatsApp `+33 6 63 65 96 79`. Les deux boutons préparent un message à envoyer depuis WhatsApp ou la messagerie du client (contact@florentine-sur-seine.fr). Le service d’envoi automatique FormSubmit a été désactivé après un échec confirmé ; ne pas promettre d’envoi automatique sans un nouveau circuit testé de bout en bout.
+- Le téléphone commercial de Florentine pour les privatisations est le **07 81 66 06 29**. Les profils officiels Florentine sont Instagram et Shotgun ; ne pas assimiler d’autres noms ou lieux sans confirmation.
 - Le prix d’appel de privatisation est de 1 800 € ; reprendre la grille actuelle selon le jour et le créneau.
 - Ne plus promouvoir les pages `/le-concept.html` et `/carte.html` (elles sont redirigées). Les trois nouvelles pages dédiées sont :
   - `/privatisation-peniche-florentine-boulogne.html`

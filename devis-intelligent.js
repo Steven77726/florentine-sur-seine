@@ -15,8 +15,10 @@ if(eventField && params.get('evenement')==='mariage')eventField.value='Mariage';
 // Attribute received requests without cookies, analytics calls or arbitrary parameter values.
 const originField=document.getElementById('quote-origin');
 if(originField){
- const sources={google:'Google',instagram:'Instagram',facebook:'Facebook',shotgun:'Shotgun',privateaser:'Privateaser','abc-salles':'ABC Salles',funbooker:'Funbooker',kactus:'Kactus','1001salles':'1001Salles'};
- const source=(params.get('utm_source')||'').trim().toLowerCase();
+ const sources={google:'Google','google-business':'Google Business',instagram:'Instagram',facebook:'Facebook',shotgun:'Shotgun',privateaser:'Privateaser','abc-salles':'ABC Salles',funbooker:'Funbooker',kactus:'Kactus','1001salles':'1001Salles',pagesjaunes:'PagesJaunes',bing:'Bing',chatgpt:'ChatGPT'};
+ const raw=(params.get('utm_source')||'').trim().toLowerCase();
+ const explicit=['gmb','gbp','google_business'].includes(raw)?'google-business':raw;
+ const source=Object.hasOwn(sources,explicit)?explicit:(document.documentElement?.dataset.contactSource||'');
  const pages={'/':'Accueil','/privatisation.html':'Privatisation','/privatisation-peniche-florentine-boulogne.html':'Florentine Boulogne','/anniversaire-fete-peniche.html':'Anniversaire / bar-mitsva','/mariage-peniche-boulogne.html':'Mariage','/seminaire-soiree-entreprise-boulogne.html':'Entreprise','/peniches.html':'Nos péniches','/blog.html':'Journal'};
  let fromPage='';
  try{const ref=new URL(document.referrer);if(ref.origin===location.origin)fromPage=pages[ref.pathname]||(ref.pathname.startsWith('/blog/')?'Article du journal':'Autre page du site');}catch{}

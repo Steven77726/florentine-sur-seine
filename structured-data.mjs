@@ -55,6 +55,18 @@ export function pageGraph(model, extra = []) {
     nodes.push(article);
   }
   nodes.push(...extra);
+  if (url === ORIGIN + '/' || url === ORIGIN + '/privatisation-peniche-florentine-boulogne.html') {
+    // Official event profile is a separate verified public presence of this brand.
+    const organization = nodes.find(n => n['@id'] === ORGANIZATION_ID);
+    organization.email = 'contact@florentine-sur-seine.fr';
+    organization.telephone = '+33781660629';
+    organization.sameAs = [...organization.sameAs, 'https://shotgun.live/fr/venues/florentine-sur-seine'];
+    for(let i=0;i<nodes.length;i++){
+      if(nodes[i]['@type']==='EventVenue'&&nodes[i].name==='Florentine sur Seine'){
+        nodes[i]={...nodes[i],alternateName:'Péniche Aurore',telephone:'+33781660629'};
+      }
+    }
+  }
   const ids = nodes.map(n => n['@id']);
   if (new Set(ids).size !== ids.length) throw Error('Duplicate JSON-LD entity');
   return {'@context': 'https://schema.org', '@graph': nodes};
