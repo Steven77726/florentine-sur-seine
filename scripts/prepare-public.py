@@ -97,6 +97,55 @@ def picture(match):
     return f'<picture class="responsive-photo"><source type="image/webp" srcset="{src}" sizes="100vw">{img}</picture>'
 
 
+
+def responsive_delivery(s, p):
+    """Use actual layout widths on the main pages; keep full-size lightbox originals."""
+    if p.parent.name == 'blog' or p.name == 'validation-seo.html':
+        return s
+    logo = '<img src="/logo-florentine.png?v=transparent-20261127"'
+    if 'logo-florentine-240.webp' not in s and logo in s:
+        s = re.sub(r'(<img src="/logo-florentine.png\?v=transparent-20261127"[^>]*>)',
+            r'<picture class="responsive-photo"><source type="image/webp" srcset="/images/logo-florentine-240.webp 240w, /images/logo-florentine-384.webp 384w" sizes="(max-width: 800px) 120px, 132px">\1</picture>',s,count=1)
+    gallery_index = 0
+
+    def change(m):
+        nonlocal gallery_index
+        srcset, oldsizes = m.group('srcset'),m.group('sizes')
+        if not srcset.startswith('/images/peniche-'):
+            return m[0]
+        prior = s[max(0,m.start()-350):m.start()]
+        stem = re.match(r'(/images/peniche-[a-z-]+?)(?:-(?:480|900|1200|1600))?\.webp',srcset).group(1)
+        is_gallery = 'class="photo-tile"' in prior and prior.rfind('class="photo-tile"')>prior.rfind('</button>')
+        is_hero = prior.endswith('<div class="f-hero-picture">')
+        sizes = oldsizes
+        if is_gallery:
+            gallery_index += 1
+            if gallery_index == 1:
+                sizes = '(max-width: 800px) calc(100vw - 40px), (max-width: 1300px) 64vw, 810px'
+            else:
+                sizes = '(max-width: 800px) calc(50vw - 26px), (max-width: 1300px) 30vw, 394px'
+        elif 'class="venue-photo"' in prior and '</article>' not in prior[prior.rfind('class="venue-photo"'):]:
+            sizes = '(max-width: 800px) calc(100vw - 40px), (max-width: 1300px) 34vw, 430px'
+        elif prior.endswith('<figure class="feature-picture">'):
+            sizes = '(max-width: 800px) calc(100vw - 40px), (max-width: 1300px) 46vw, 610px'
+        elif prior.endswith('<div class="editor-choice-photo">'):
+            sizes = '(max-width: 800px) calc(100vw - 40px), 500px'
+        elif prior.rstrip().endswith('<figure class="new-editorial-hero">'):
+            sizes = '(max-width: 800px) calc(100vw - 40px), (max-width: 1050px) calc(100vw - 60px), 990px'
+        elif not is_hero:
+            sizes = '(max-width: 800px) calc(100vw - 40px), 990px'
+        # The hero needs a wider crop; small thumbnails do not.
+        variants = [item.strip() for item in srcset.split(',')]
+        if not is_hero and '480w' not in srcset and (ROOT / (stem.lstrip('/')+'-480.webp')).exists():
+            variants.append(stem+'-480.webp 480w')
+        if '1200w' not in srcset and (ROOT / (stem.lstrip('/')+'-1200.webp')).exists():
+            variants.append(stem+'-1200.webp 1200w')
+        newset = ', '.join(sorted(variants,key=lambda v:int(v.split()[-1].rstrip('w'))))
+        return m[0].replace('srcset="'+srcset+'" sizes="'+oldsizes+'"','srcset="'+newset+'" sizes="'+sizes+'"',1)
+
+    s = re.sub(r'<picture class="responsive-photo"><source type="image/webp" srcset="(?P<srcset>[^"]+)" sizes="(?P<sizes>[^"]+)">',change,s)
+    return s
+
 def prepare(p):
     s = original = p.read_text()
     if p.parent.name == 'blog':
@@ -119,6 +168,7 @@ def prepare(p):
             if slug in p.name:
                 msg = quote('Bonjour, je souhaite organiser une visite de la péniche '+label+'.')
                 s = re.sub(r'(<a id="florentine-whatsapp"[^>]+href="https://wa.me/33781660629[?]text=)[^"]+',lambda m:m[1]+msg,s)
+    s = responsive_delivery(s, p)
     if s != original:
         p.write_text(s)
 

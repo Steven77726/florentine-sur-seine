@@ -124,3 +124,19 @@ test('direct phone, WhatsApp and email are available before the quote form',()=>
  assert.match(intro,/href="https:\/\/wa.me\/33781660629/);
  assert.match(intro,/href="mailto:contact@florentine-sur-seine.fr"/);
 });
+
+test('mobile gallery thumbnails declare their actual display width and preserve the original lightbox photos',()=>{
+ const gallery=fs.readFileSync(new URL('../photos.html',import.meta.url),'utf8');
+ const tiles=[...gallery.matchAll(/<button class="photo-tile"[^>]+data-src="([^"]+)"[^>]*>\s*<picture[^>]*><source[^>]+srcset="([^"]+)" sizes="([^"]+)"/g)];
+ assert.equal(tiles.length,7);
+ for(const [,original,srcset,sizes] of tiles.slice(1)){
+  assert.match(original,/\.jpg$/);assert.match(srcset,/-480\.webp 480w/);
+  assert.match(sizes,/50vw - 26px/);
+  const local=srcset.split(',')[0].trim().split(' ')[0];
+  assert.ok(fs.existsSync(new URL('..'+local,import.meta.url)));
+ }
+ const home=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(home,/logo-florentine-240\.webp 240w, \/images\/logo-florentine-384\.webp 384w/);
+ assert.match(home,/peniche-salon-panoramique-1200\.webp 1200w/);
+ assert.match(home,/fetchpriority="high"/);
+});
