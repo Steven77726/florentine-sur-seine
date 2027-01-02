@@ -17,4 +17,5 @@ jobs:
       - run: python3 scripts/check-schema.py
       - run: node scripts/test-schema.mjs
       - run: node scripts/test-rental-price.mjs
+      - run: node --test tests/site-contracts.test.mjs
       - run: python3 scripts/check-discovery.py

@@ -71,9 +71,9 @@ page('/privatisation.html','Privatiser une péniche pour votre réception','Anni
 # Keep the tested, short contact form and its client-side validation.
 quote_source=(ROOT/'devis-peniche.html').read_text()
 form=re.search(r'<form id="smart-quote".*?</form>',quote_source,re.S).group(0)
-form=form.replace('<button type="submit">','<button class="btn" type="submit">').replace('<button type="button" id="quote-email-button">','<button class="btn secondary" type="button" id="quote-email-button">')
-quote_body='''<div class="container quote-layout"><div class="quote-intro"><p class="eyebrow">Faisons connaissance</p><h1>Votre devis<br><em>de privatisation.</em></h1><p class="lead">Une date précise ou une première idée ? Quelques informations suffisent pour préparer notre échange.</p><p class="note">Envoyez votre demande directement par e-mail, ou préparez un message à relire dans WhatsApp.</p></div><div>'''+form+'''<p class="quote-assurance">Sans paiement · Sans réservation automatique</p></div></div>'''
-page('/devis-peniche.html','Devis de privatisation de péniche','Préparez votre demande de devis pour Florentine, Mistinguett ou Alizé. Un formulaire simple, puis un message à relire dans WhatsApp ou par e-mail.',quote_body,mobile=False,extra='<link rel="preconnect" href="https://formsubmit.co" crossorigin><script defer src="/devis-intelligent.js?v=20261128-no-public-phone"></script>')
+form=form.replace('<button type="submit">','<button class="btn" type="submit">')
+quote_body='''<div class="container quote-layout"><div class="quote-intro"><p class="eyebrow">Faisons connaissance</p><h1>Votre devis<br><em>de privatisation.</em></h1><p class="lead">Une date précise ou une première idée ? Quelques informations suffisent pour préparer notre échange.</p><p class="note">Préparez votre message, puis envoyez-le depuis votre messagerie e-mail ou WhatsApp. Vous pouvez aussi nous appeler directement pour une visite.</p></div><div>'''+form+'''<p class="quote-assurance">Sans paiement · Sans réservation automatique</p></div></div>'''
+page('/devis-peniche.html','Devis de privatisation de péniche','Préparez votre demande de devis pour Florentine, Mistinguett ou Alizé. Un formulaire simple, puis un message à relire dans WhatsApp ou par e-mail.',quote_body,mobile=False,extra='<script defer src="/devis-intelligent.js?v=20270102-mail-direct"></script>')
 print('8 pages principales générées : accueil, collection, photos, privatisation, trois péniches et devis.')
 
 # Rebuild only JSON-LD after regenerating public templates (also when imported by harmonize-pages).

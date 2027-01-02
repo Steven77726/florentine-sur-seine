@@ -2,7 +2,7 @@
 const form=document.getElementById('smart-quote');if(!form)return;
 const boat=form.querySelector('#q-boat'),date=form.querySelector('#q-date'),slot=form.querySelector('#q-slot');
 const contactPhone=document.getElementById('q-contact-phone'),phoneField=document.getElementById('q-contact-phone-field'),phoneInput=form.querySelector('#q-phone');
-const emailInput=form.querySelector('#q-email'),contactEmail=document.getElementById('q-contact-email'),fallback=document.getElementById('quote-email-fallback');
+const emailInput=form.querySelector('#q-email'),contactEmail=document.getElementById('q-contact-email');
 const recipient='contact@florentine-sur-seine.fr';
 if(contactPhone&&phoneField&&phoneInput){
  const updateContact=()=>{phoneField.hidden=!contactPhone.checked;phoneInput.required=contactPhone.checked;phoneInput.disabled=!contactPhone.checked;phoneInput.setCustomValidity('');};
@@ -40,11 +40,10 @@ function validatePhone(){
  const validNumber=/^[0-9\s.\-]+$/.test(value)&&value.replace(/\D/g,'').length===10;
  phoneInput.setCustomValidity(contactPhone?.checked&&!validNumber?'Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.':'');
 }
-function valid(channel){
+function valid(){
  validateDate();validatePhone();
- if(emailInput)emailInput.required=channel==='email'||Boolean(contactEmail?.checked);
- const ok=form.reportValidity();
  if(emailInput)emailInput.required=Boolean(contactEmail?.checked);
+ const ok=form.reportValidity();
  return ok;
 }
 if(contactEmail&&emailInput)contactEmail.addEventListener('change',()=>{emailInput.required=contactEmail.checked;});
@@ -54,45 +53,20 @@ function message(){const entries=Array.from(new FormData(form).entries()).filter
 function signal(action){
  if(typeof CustomEvent==='function')document.dispatchEvent(new CustomEvent('florentine:contact',{detail:{action}}));
 }
-let sending=false;
-form.addEventListener('submit',e=>{e.preventDefault();if(sending||!valid('whatsapp'))return;document.getElementById('quote-status').textContent='Votre message est prêt. Relisez-le et envoyez-le dans WhatsApp.';signal('quote_whatsapp_open');location.assign('https://wa.me/33663659679?text='+encodeURIComponent(message()))});
-// Direct mail is always available, including after a failed automatic send.
-if(fallback)fallback.addEventListener('click',()=>{
- fallback.href='mailto:'+recipient+'?subject='+encodeURIComponent('Demande de devis Florentine · '+boat.value)+'&body='+encodeURIComponent(message());
- signal('quote_email_fallback_open');
+const status=document.getElementById('quote-status');
+form.addEventListener('submit',e=>{
+ e.preventDefault();if(!valid())return;
+ status.textContent='Votre message est prêt. Relisez-le et envoyez-le dans WhatsApp.';
+ signal('quote_whatsapp_open');
+ location.assign('https://wa.me/33663659679?text='+encodeURIComponent(message()));
 });
 const emailButton=document.getElementById('quote-email-button');
-emailButton?.addEventListener('click',async()=>{
- if(sending||!valid('email'))return;
- const data=Object.fromEntries(new FormData(form).entries());
- if(String(data._honey||'').trim())return;
- const status=document.getElementById('quote-status');
- const originalLabel=emailButton.textContent;
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),20000);
- sending=true;emailButton.disabled=true;emailButton.textContent='Envoi en cours…';form.setAttribute('aria-busy','true');
- status.textContent='Envoi en cours…';
- try{
-  const response=await fetch('https://formsubmit.co/ajax/'+recipient,{
-   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:controller.signal,
-   body:JSON.stringify({...data,_subject:'Demande de devis Florentine · '+boat.value,_template:'table',_url:'https://florentine-sur-seine.fr/devis-peniche.html',message:message()})
-  });
-  const result=await response.json();
-  if(!response.ok||!(result.success===true||result.success==='true')){
-   if(/activat/i.test(String(result.message||''))){
-    status.textContent='L’envoi par e-mail est temporairement indisponible. Cliquez sur « Ouvrir mon application e-mail » ou continuez sur WhatsApp : vos informations restent dans le formulaire.';
-    signal('quote_email_unavailable');
-    return;
-   }
-   throw new Error('Email submission not confirmed');
-  }
-  status.textContent='Demande transmise au service e-mail. Notre équipe vous répondra dès réception.';
-  signal('quote_email_accepted');
- }catch(error){
-  status.textContent='L’envoi n’a pas pu être confirmé. Utilisez « Ouvrir mon application e-mail » ou continuez sur WhatsApp : vos informations restent dans le formulaire.';
-  signal('quote_email_unconfirmed');
- }finally{
-  clearTimeout(timeout);sending=false;emailButton.disabled=false;emailButton.textContent=originalLabel;form.setAttribute('aria-busy','false');
- }
+emailButton?.addEventListener('click',e=>{
+ if(!valid()){e.preventDefault();return;}
+ // Prepare the message directly in the customer's own mail client, without an external form service.
+ const subject='Demande de devis Florentine · '+boat.value;
+ emailButton.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message().replace(/\n/g,'\r\n'));
+ status.textContent='Votre e-mail est préparé. Il reste à l’envoyer depuis votre messagerie.';
+ signal('quote_email_open');
 });
 })();
