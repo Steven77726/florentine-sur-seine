@@ -6,7 +6,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 journal = ROOT / 'blog.html'
 header = re.search(r'<header class="f-header".*?</header>', journal.read_text(), re.S)[0]
-assets = '<link rel="stylesheet" href="/florentine.css?v=geo1"><script defer src="/florentine.js?v=20270102-source"></script>'
+assets = '<link rel="stylesheet" href="/florentine.css?v=geo1"><script defer src="/florentine.js?v=20270102-contact"></script>'
 venues = {
     'mistinguett': ('mistinguett-paris-bercy', 'Mistinguett à Paris-Bercy'),
     'alize': ('alize-paris-bercy', 'Alizé à Paris-Bercy'),
@@ -28,7 +28,7 @@ def actions(slug):
     query = '?peniche=' + key if key else ''
     return (f'<nav class="project-links" aria-label="Préparer votre événement"><a href="{target}">{label}</a>'
             f'<a class="btn" href="/devis-peniche.html{query}">Demander un devis</a>'
-            f'<a href="https://wa.me/33663659679?text={quote(visit)}">Demander une visite sur WhatsApp</a></nav>')
+            f'<a href="https://wa.me/33781660629?text={quote(visit)}">Demander une visite sur WhatsApp</a></nav>')
 
 
 def article(s, slug):
@@ -79,9 +79,9 @@ def prepare(p):
         s = s.replace('<article><h2><a href="https://florentine-sur-seine.fr/blog/', '<article class="blog-entry"><h2><a href="/blog/')
     s = re.sub(r'(<a class="skip-link"[^>]*>Aller au contenu</a>)\s*\1',r'\1',s)
     s = s.replace('florentine.css?v=20261128-contact-prive','florentine.css?v=geo1')
-    s = s.replace('devis-intelligent.js?v=20261128-no-public-phone','devis-intelligent.js?v=20270102-source')
+    s = s.replace('devis-intelligent.js?v=20261128-no-public-phone','devis-intelligent.js?v=20270102-contact')
     s = re.sub(r'(?<!sizes="100vw">)<img src="/(images/[^"]+)\.jpg"[^>]*>',picture,s)
-    s = s.replace('florentine.js?v=20261128-contact-prive','florentine.js?v=20270102-source')
+    s = s.replace('florentine.js?v=20261128-contact-prive','florentine.js?v=20270102-contact')
     if p.parent.name == 'blog' and 'class="project-links"' in s:
         # The contextual visit link already provides this action.
         s = re.sub(r'<a id="florentine-whatsapp".*?</a>', '', s, flags=re.S)
@@ -89,7 +89,7 @@ def prepare(p):
         for key, (slug, label) in venues.items():
             if slug in p.name:
                 msg = quote('Bonjour, je souhaite organiser une visite de la péniche '+label+'.')
-                s = re.sub(r'(<a id="florentine-whatsapp"[^>]+href="https://wa.me/33663659679[?]text=)[^"]+',lambda m:m[1]+msg,s)
+                s = re.sub(r'(<a id="florentine-whatsapp"[^>]+href="https://wa.me/33781660629[?]text=)[^"]+',lambda m:m[1]+msg,s)
     if s != original:
         p.write_text(s)
 

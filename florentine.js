@@ -3,7 +3,7 @@
 if(!document.getElementById('florentine-whatsapp') && !document.querySelector('.project-links')){
  const whatsapp=document.createElement('a');
  whatsapp.id='florentine-whatsapp';whatsapp.className='f-whatsapp';
- whatsapp.href='https://wa.me/33663659679?text='+encodeURIComponent('Bonjour, je souhaite organiser une visite de la péniche Florentine sur Seine. Quels créneaux pouvez-vous me proposer ?');
+ whatsapp.href='https://wa.me/33781660629?text='+encodeURIComponent('Bonjour, je souhaite organiser une visite de la péniche Florentine sur Seine. Quels créneaux pouvez-vous me proposer ?');
  whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';
  whatsapp.setAttribute('aria-label','Demandez une visite sur WhatsApp');
  whatsapp.title='Écrivez-nous sur WhatsApp';

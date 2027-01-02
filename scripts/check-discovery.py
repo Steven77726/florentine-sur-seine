@@ -65,5 +65,5 @@ for url in articles:
     source = (root / url[len(origin):]).read_text()
     main = source.split('<main', 1)[1].split('</main>', 1)[0]
     assert 'class="f-header"' in source and 'class="project-links"' in main, url
-    assert '/devis-peniche.html' in main and 'wa.me/33663659679' in main, url
+    assert '/devis-peniche.html' in main and 'wa.me/33781660629' in main, url
 print(len(articles), 'articles au journal, dans le sitemap et avec liens de contact.')

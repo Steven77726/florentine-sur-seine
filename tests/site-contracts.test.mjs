@@ -43,7 +43,7 @@ function quoteForm(sourceCode=''){
 test('invalid quote does not open WhatsApp or mail; valid quote prepares both destinations',()=>{
  const q=quoteForm();assert.equal(q.fields['#q-boat'].value,'Alizé');assert.equal(q.fields['#q-slot'].value,'Soirée');
  q.events.submit({preventDefault(){}});assert.equal(q.clickEmail().prevented,true);assert.equal(q.location.target,undefined);
- q.setValid(true);q.events.submit({preventDefault(){}});const target=new URL(q.location.target);assert.equal(target.hostname,'wa.me');assert.match(target.searchParams.get('text'),/test@example.invalid/);
+ q.setValid(true);q.events.submit({preventDefault(){}});const target=new URL(q.location.target);assert.equal(target.hostname,'wa.me');assert.equal(target.pathname,'/33781660629');assert.match(target.searchParams.get('text'),/test@example.invalid/);
  assert.equal(q.clickEmail().prevented,false);const mail=new URL(q.email.href);
  assert.equal(mail.protocol,'mailto:');assert.equal(mail.pathname,'contact@florentine-sur-seine.fr');
  assert.equal(mail.searchParams.get('subject'),'Demande de devis Florentine · Alizé');
@@ -60,7 +60,7 @@ test('date validation blocks both invalid or past dates and still accepts an opt
 });
 test('email can be omitted on both contact channels unless the visitor asks for separate email follow-up',()=>{
  const q=quoteForm();q.setValid(true);q.fields['#q-email'].value='';
- q.events.submit({preventDefault(){}});assert.equal(new URL(q.location.target).hostname,'wa.me');
+ q.events.submit({preventDefault(){}});assert.equal(new URL(q.location.target).hostname,'wa.me');assert.equal(new URL(q.location.target).pathname,'/33781660629');
  assert.equal(q.clickEmail().prevented,false);
  q.emailChoice.checked=true;q.emailChoice.change();assert.equal(q.fields['#q-email'].required,true);assert.equal(q.clickEmail().prevented,true);
  assert.equal(q.requests.length,0);
@@ -68,7 +68,7 @@ test('email can be omitted on both contact channels unless the visitor asks for 
 test('public quote links instruct the visitor to send the prepared message and do not load FormSubmit',()=>{
  const html=fs.readFileSync(new URL('../devis-peniche.html',import.meta.url),'utf8');
  assert.match(html,/<a class="btn secondary" id="quote-email-button" href="mailto:contact@florentine-sur-seine\.fr/);
- assert.match(html,/Vérifiez le message puis appuyez sur « Envoyer »/);assert.doesNotMatch(html,/formsubmit\.co/);
+ assert.match(html,/Vérifiez le message puis appuyez sur « Envoyer »/);assert.doesNotMatch(html,/formsubmit\.co/);assert.match(html,/https:\/\/wa\.me\/33781660629/);assert.match(html,/tel:\+33781660629/);
 });
 
 function acquisitionPage(search='',referrer=''){

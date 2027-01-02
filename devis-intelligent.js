@@ -60,7 +60,7 @@ form.addEventListener('submit',e=>{
  e.preventDefault();if(!valid())return;
  status.textContent='Votre message est prêt. Relisez-le et envoyez-le dans WhatsApp.';
  signal('quote_whatsapp_open');
- location.assign('https://wa.me/33663659679?text='+encodeURIComponent(message()));
+ location.assign('https://wa.me/33781660629?text='+encodeURIComponent(message()));
 });
 const emailButton=document.getElementById('quote-email-button');
 emailButton?.addEventListener('click',e=>{

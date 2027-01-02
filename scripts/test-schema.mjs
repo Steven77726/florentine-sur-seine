@@ -38,7 +38,7 @@ console.log('PASS: shared graph, safe JSON-LD serialization, factual FAQ extract
 
 // Both manual entry points must publish the same theme, with no network in CI.
 assert.equal(source,readFileSync(new URL('../validation-seo/index.html',import.meta.url),'utf8'));
-for(const marker of ['class="f-header"','class="project-links"','</picture>','wa.me/33663659679','/devis-peniche.html','/florentine.css'])assert(html.includes(marker),marker);
+for(const marker of ['class="f-header"','class="project-links"','</picture>','wa.me/33781660629','/devis-peniche.html','/florentine.css'])assert(html.includes(marker),marker);
 const batch=source.slice(source.indexOf('    async function publishBatch('),source.indexOf("    $('#publishAllTop').onclick"));
 const storage={
  'blog.html':readFileSync(new URL('../blog.html',import.meta.url),'utf8'),
