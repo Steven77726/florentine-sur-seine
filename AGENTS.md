@@ -11,6 +11,13 @@ Chaque jour à 09:00 heure de Paris, si la routine externe Codex est déjà prog
 
 La cadence de trois n'est PAS un objectif de volume inconditionnel. Si seulement un ou deux sujets originaux et utiles sont identifiés, produire un ou deux brouillons. Si le sujet a déjà été publié, **actualiser la page existante** plutôt que fabriquer une URL concurrente.
 
+### Priorité commerciale — export Search Console du 2 janvier 2027
+- Sur la recherche Web du 13 octobre au 31 décembre 2026 : 213 clics, 2 508 impressions. Novembre : 101 clics / 895 impressions ; décembre : 34 / 1 161. Ces données ne mesurent ni les devis reçus, ni les réservations.
+- Les 95 clics des requêtes visibles dans l’export correspondent à des variantes de la marque ; les autres requêtes ne sont pas détaillées. Les requêtes génériques de location et de privatisation recensées ne génèrent aucun clic dans cet export. La perte ne peut pas être imputée à un mot-clé précis sans comparaison temporelle des requêtes.
+- Priorité : améliorer les pages commerciales existantes (privatisation Paris/Boulogne, salle d’anniversaire à Boulogne, mariage, séminaire/soirée professionnelle) et leurs liens entrants ; éviter de créer de nouvelles variantes d’intention. Conserver l’accueil centré sur Florentine et ses deux salons, en séparant les soirées publiques (lien Shotgun officiel) des privatisations.
+- Comparer les périodes de 28 jours et recueillir l’export Search Console comparatif requêtes/pages avant toute fusion, désindexation ou suppression. Ne pas modifier artificiellement les dates, ne pas annoncer de position ou de clic attendu sans nouvelle mesure.
+- La rubrique historique `/le-concept.html` doit conduire à la fiche de la péniche Florentine, et non à la collection des autres lieux.
+
 ### Avant de rédiger
 1. Lire `editorial-studio/data/editorial-store.json`, `sitemap.xml`, `blog.html` et les titres de tous les articles `blog/*.html`.
 2. Détecter chevauchement d'intention, cannibalisation SEO, similarité des H1 et sujets trop proches.
