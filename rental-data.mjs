@@ -49,12 +49,12 @@ export default {
     {
       "slot": "Soirée",
       "days": "Dim. – mer.",
-      "price": 2500
+      "price": 2700
     },
     {
       "slot": "Soirée",
       "days": "Jeu. – sam.",
-      "price": 2800
+      "price": 3000
     }
   ]
 };

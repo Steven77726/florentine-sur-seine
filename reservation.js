@@ -4,7 +4,7 @@
   if (!form) return;
   const date = form.elements.date;
   const money = value => new Intl.NumberFormat('fr-FR', {style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
-  const rentalPrice = (value,slot) => { if(!value) return null; const weekday=new Date(value+'T12:00:00').getDay(); const high=weekday>=4&&weekday<=6; return slot==='journee'?(high?2000:1800):(high?2800:2500); };
+  const rentalPrice = (value,slot) => { if(!value) return null; const weekday=new Date(value+'T12:00:00').getDay(); const high=weekday>=4&&weekday<=6; return slot==='journee'?(high?2000:1800):(high?3000:2700); };
   const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   date.min = today;

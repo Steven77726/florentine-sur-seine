@@ -20,7 +20,7 @@ La cadence de trois n'est PAS un objectif de volume inconditionnel. Si seulement
 
 ### Faits actuels
 - **Florentine** : deux salons vitrés ; capacité annoncée jusqu'à 180 en cocktail ou 80 en dîner assis, à confirmer selon configuration ; bateau à quai (ne navigue pas). Équipement son et lumière. 
-- **Prix affichés de location Florentine** : dimanche–mercredi **1 800 € journée / 2 500 € soirée** ; jeudi–samedi **2 000 € journée / 2 800 € soirée**, sous réserve de devis et de disponibilité, options supplémentaires non incluses. Calendrier indicatif, **pas** un planning de disponibilité en temps réel.
+- **Prix affichés de location Florentine** : dimanche–mercredi **1 800 € journée / 2 700 € soirée** ; jeudi–samedi **2 000 € journée / 3 000 € soirée**, sous réserve de devis et de disponibilité, options supplémentaires non incluses. Calendrier indicatif, **pas** un planning de disponibilité en temps réel.
 - Options sur devis : bartender confirmé et bar à cocktails au tarif par personne ; prestataires food casher possibles à étudier. **Momento** (pizzas/antipasti) et **LAKAM** (carné/burgers) sont des pistes, pas des partenariats contractualisés. Ne jamais garantir leur disponibilité ni une certification sans vérification. Ne pas mélanger offres lactées et carnées.
 - **Formulaire de devis** : `/devis-peniche.html`, WhatsApp `+33 6 63 65 96 79`. Le formulaire e-mail doit être testé et le destinataire activé avant de promettre des notifications automatiques.
 - Le prix d’appel de privatisation est de 1 800 € ; reprendre la grille actuelle selon le jour et le créneau.

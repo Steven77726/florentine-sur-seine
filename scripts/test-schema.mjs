@@ -14,8 +14,8 @@ assert(graph['@graph'].find(n=>[].concat(n['@type']).includes('FAQPage')));
 assert.equal(faqFromHtml('<h2>Préparer son événement</h2><h3>Pourquoi visiter ?</h3><p>Un conseil.</p>').length,0);
 assert(!('dateModified' in graph['@graph'].find(n=>n['@type']==='BlogPosting')));
 const priced=articleGraph({url:ORIGIN+'/blog/test-prices.html',title:'Tarifs',description:'Location',
-  content:'<p>Le tarif de location commence à 1 800 € en journée et 2 500 € en soirée, hors options, sur devis.</p>'});
-assert.deepEqual(priced['@graph'].filter(n=>n['@type']==='Offer').map(n=>n.price),[1800,2500]);
+  content:'<p>Le tarif de location commence à 1 800 € en journée et 2 700 € en soirée, hors options, sur devis.</p>'});
+assert.deepEqual(priced['@graph'].filter(n=>n['@type']==='Offer').map(n=>n.price),[1800,2700]);
 assert.equal(articleGraph({url:ORIGIN+'/blog/historical.html',title:'Historique',
   content:'<p>Un ancien prix de 1 500 €.</p>'})['@graph'].filter(n=>n['@type']==='Offer').length,0);
 

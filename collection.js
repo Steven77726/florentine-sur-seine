@@ -5,7 +5,7 @@ const fmt=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximum
 const parisToday=()=>{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const by=Object.fromEntries(parts.map(p=>[p.type,p.value]));return by.year+'-'+by.month+'-'+by.day};
 const today=parisToday();
 const iso=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-const price=(str,slot)=>{const d=new Date(str+'T12:00:00Z').getUTCDay();const peak=d>=4&&d<=6;return slot==='journee'?(peak?2000:1800):(peak?2800:2500)};
+const price=(str,slot)=>{const d=new Date(str+'T12:00:00Z').getUTCDay();const peak=d>=4&&d<=6;return slot==='journee'?(peak?2000:1800):(peak?3000:2700)};
 const details={florentine:{name:'Florentine sur Seine',address:'Boulogne-Billancourt'},mistinguett:{name:'Mistinguett',address:'Paris 12e'},alize:{name:'Alizé',address:'Paris 12e'}};
 const lightbox=document.getElementById('collection-lightbox');
 const lightboxImg=lightbox?.querySelector('img');
