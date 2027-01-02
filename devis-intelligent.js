@@ -11,7 +11,9 @@ if(contactPhone&&phoneField&&phoneInput){
 const params=new URLSearchParams(location.search),known={florentine:'Florentine sur Seine',mistinguett:'Mistinguett',alize:'Alizé'};
 if(known[params.get('peniche')])boat.value=known[params.get('peniche')];
 const eventField=form.querySelector('#q-event');
-if(eventField && params.get('evenement')==='mariage')eventField.value='Mariage';
+const eventTypes={anniversaire:'Anniversaire',mariage:'Mariage','bar-mitsva':'Bar-mitsva / Bat-mitsva','soiree-privee':'Soirée privée','soiree-entreprise':"Soirée d'entreprise",seminaire:'Séminaire'};
+const selectedEvent=params.get('evenement');
+if(eventField && Object.hasOwn(eventTypes,selectedEvent))eventField.value=eventTypes[selectedEvent];
 // Attribute received requests without cookies, analytics calls or arbitrary parameter values.
 const originField=document.getElementById('quote-origin');
 if(originField){
@@ -39,8 +41,9 @@ function validateDate(){
 function validatePhone(){
  if(!phoneInput)return;
  const value=phoneInput.value.trim();
- const validNumber=/^[0-9\s.\-]+$/.test(value)&&value.replace(/\D/g,'').length===10;
- phoneInput.setCustomValidity(contactPhone?.checked&&!validNumber?'Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.':'');
+ const compact=value.replace(/[\s.()\-]/g,'');
+ const validNumber=/^0[1-9]\d{8}$/.test(compact)||/^\+[1-9]\d{7,14}$/.test(compact)||/^00[1-9]\d{7,14}$/.test(compact);
+ phoneInput.setCustomValidity(contactPhone?.checked&&!validNumber?'Indiquez un numéro français à 10 chiffres ou international avec indicatif, par exemple +33 6 12 34 56 78.':'');
 }
 function valid(){
  validateDate();validatePhone();

@@ -87,3 +87,10 @@ body.f-legacy{background:linear-gradient(160deg,var(--night),var(--deep))!import
   .project-links {flex-direction:column;text-align:center}
   .f-legacy main.content-page h1 {font-size:clamp(2rem,8vw,2.5rem);text-wrap:balance}
 }
+
+/* Contact direct sans remplir le formulaire, y compris sur mobile. */
+.quote-direct{display:grid;gap:10px;margin-top:22px;max-width:330px}
+.quote-direct .btn{width:100%;text-align:center;min-height:44px}
+.quote-direct>a:not(.btn){color:var(--ink);font-size:.875rem;text-align:center;padding:8px 0;text-underline-offset:4px}
+@media(max-width:800px){.quote-direct{max-width:none;grid-template-columns:1fr 1fr}.quote-direct .btn{font-size:.875rem;padding:10px 12px}.quote-direct>a:not(.btn){grid-column:1/-1}.quote-layout{gap:24px}}
+@media(max-width:360px){.quote-direct{grid-template-columns:1fr}}

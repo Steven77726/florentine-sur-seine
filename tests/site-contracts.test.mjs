@@ -24,21 +24,22 @@ test('the chosen date and slot are carried into the quote, and a past date canno
  const e=estimator();e.date.value='2026-12-03';e.setSlot('soiree');e.events.input();const url=new URL(e.quote.href,'https://florentine-sur-seine.fr');assert.equal(url.searchParams.get('peniche'),'florentine');assert.equal(url.searchParams.get('date'),'2026-12-03');assert.equal(url.searchParams.get('creneau'),'soiree');
  e.date.value='2026-11-01';e.events.input();assert.match(e.error.textContent,/aujourd’hui/);assert.equal(new URL(e.quote.href,'https://florentine-sur-seine.fr').searchParams.has('date'),false);e.events.submit({preventDefault(){}});assert.equal(e.location.href,undefined);assert.equal(e.date.reported,true);
 });
-function quoteForm(sourceCode=''){
+function quoteForm(sourceCode='',search='?peniche=alize&creneau=soiree'){
  const src=fs.readFileSync(new URL('../devis-intelligent.js',import.meta.url),'utf8');
- const fields={'#q-boat':{value:'À conseiller'},'#q-date':{value:'',setCustomValidity(v){this.error=v},addEventListener(){}},'#q-slot':{value:'À définir'},'#q-email':{value:'test@example.invalid',required:false}};
+ const fields={'#q-boat':{value:'À conseiller'},'#q-date':{value:'',setCustomValidity(v){this.error=v},addEventListener(){}},'#q-slot':{value:'À définir'},'#q-event':{value:''},'#q-phone':{value:'',setCustomValidity(v){this.error=v},addEventListener(){}},'#q-email':{value:'test@example.invalid',required:false}};
  let valid=false;const events={},requests=[];
  const emailChoice={checked:false,addEventListener(k,fn){this[k]=fn}};
- const form={querySelector:s=>fields[s],reportValidity:()=>valid&&!fields['#q-date'].error&&(!fields['#q-email'].required||Boolean(fields['#q-email'].value)),addEventListener:(k,v)=>events[k]=v};
+ const phoneChoice={checked:false,addEventListener(k,fn){this[k]=fn}},phoneField={hidden:true};
+ const form={querySelector:s=>fields[s],reportValidity:()=>valid&&!fields['#q-date'].error&&!fields['#q-phone'].error&&(!fields['#q-email'].required||Boolean(fields['#q-email'].value)),addEventListener:(k,v)=>events[k]=v};
  const email={href:'mailto:contact@florentine-sur-seine.fr',addEventListener(k,fn){this.click=fn}},status={};
- const location={search:'?peniche=alize&creneau=soiree',assign(v){this.target=v}};
+ const location={search,assign(v){this.target=v}};
  const origin={value:'Site Florentine'};
- const document={documentElement:{dataset:{contactSource:sourceCode}},getElementById:id=>({'smart-quote':form,'quote-email-button':email,'quote-status':status,'q-contact-email':emailChoice,'quote-origin':origin}[id])};
+ const document={documentElement:{dataset:{contactSource:sourceCode}},getElementById:id=>({'smart-quote':form,'quote-email-button':email,'quote-status':status,'q-contact-email':emailChoice,'q-contact-phone':phoneChoice,'q-contact-phone-field':phoneField,'quote-origin':origin}[id])};
  class FormData{entries(){return [['Provenance',origin.value],['Nom','Test local'],['email',fields['#q-email'].value],['Événement','Anniversaire'],['Nombre d’invités','80'],['Péniche',fields['#q-boat'].value],['Date souhaitée',fields['#q-date'].value],['Créneau',fields['#q-slot'].value],['Description du projet','Cocktails & DJ ?']][Symbol.iterator]()}}
  const fetch=(...args)=>{requests.push(args);throw Error('Network requests must not be used by the direct email form')};
  vm.runInNewContext(src,{document,location,FormData,Intl,Date,URL,URLSearchParams,encodeURIComponent,fetch});
  const clickEmail=()=>{const e={prevented:false,preventDefault(){this.prevented=true}};email.click(e);return e;};
- return {fields,events,email,status,location,requests,form,emailChoice,clickEmail,setValid:v=>valid=v};
+ return {fields,events,email,status,location,requests,form,emailChoice,phoneChoice,phoneField,clickEmail,setValid:v=>valid=v};
 }
 test('invalid quote does not open WhatsApp or mail; valid quote prepares both destinations',()=>{
  const q=quoteForm();assert.equal(q.fields['#q-boat'].value,'Alizé');assert.equal(q.fields['#q-slot'].value,'Soirée');
@@ -94,4 +95,32 @@ test('Google Business links keep their distinct source, recognized search referr
  assert.equal(acquisitionPage('','https://www.google.fr/search?q=peniche').source,'google');
  assert.equal(acquisitionPage('?utm_source=private-message','https://unrelated.example/abc').source,undefined);
  assert.equal(acquisitionPage('?utm_source=private-message','https://unrelated.example/abc').links[0].href,'/devis-peniche.html?peniche=florentine');
+});
+
+test('commercial landing pages can preselect each event without changing the editable selection',()=>{
+ const types={anniversaire:'Anniversaire',mariage:'Mariage','bar-mitsva':'Bar-mitsva / Bat-mitsva','soiree-entreprise':"Soirée d'entreprise",seminaire:'Séminaire'};
+ for(const [key,value] of Object.entries(types)){
+  const q=quoteForm('', '?peniche=florentine&evenement='+key);
+  assert.equal(q.fields['#q-event'].value,value);
+  assert.equal(q.fields['#q-boat'].value,'Florentine sur Seine');
+ }
+ assert.equal(quoteForm('', '?evenement=__proto__').fields['#q-event'].value,'');
+});
+test('a contact callback accepts French and international phone formats and rejects malformed numbers',()=>{
+ const q=quoteForm();q.setValid(true);q.phoneChoice.checked=true;q.phoneChoice.change();
+ assert.equal(q.phoneField.hidden,false);
+ const phone=q.fields['#q-phone'];
+ for(const value of ['06 12 34 56 78','+33 6 12 34 56 78','0044 20 7946 0958','+1 (202) 555-0100']){
+  phone.value=value;assert.equal(q.clickEmail().prevented,false,value);
+ }
+ for(const value of ['123','+33 abc','0000000000']){
+  phone.value=value;assert.equal(q.clickEmail().prevented,true,value);
+ }
+});
+test('direct phone, WhatsApp and email are available before the quote form',()=>{
+ const page=fs.readFileSync(new URL('../devis-peniche.html',import.meta.url),'utf8');
+ const intro=page.slice(page.indexOf('<div class="quote-direct"'),page.indexOf('<form id="smart-quote"'));
+ assert.match(intro,/href="tel:\+33781660629"/);
+ assert.match(intro,/href="https:\/\/wa.me\/33781660629/);
+ assert.match(intro,/href="mailto:contact@florentine-sur-seine.fr"/);
 });

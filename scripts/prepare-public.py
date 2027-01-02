@@ -31,6 +31,32 @@ def actions(slug):
             f'<a href="https://wa.me/33781660629?text={quote(visit)}">Demander une visite sur WhatsApp</a></nav>')
 
 
+
+# Link articles on Florentine to the relevant booking page, without redirecting readers
+# interested in the two Paris-Bercy boats or in general venue comparisons.
+def occasion_link(s, slug):
+    if not ('florentine' in slug or ('boulogne' in slug and 'bercy' not in slug)):
+        return s
+    if 'mistinguett' in slug or 'alize' in slug:
+        return s
+    groups = [
+        (('anniversaire', 'bar-mitsva', 'bat-mitsva'), 'anniversaire-fete-peniche', 'Privatiser Florentine pour une fête privée'),
+        (('mariage',), 'mariage-peniche-boulogne', 'Privatiser Florentine pour un mariage'),
+        (('entreprise', 'seminaire'), 'seminaire-soiree-entreprise-boulogne', 'Privatiser Florentine pour un événement professionnel')
+    ]
+    matches = [(target, label) for words, target, label in groups if any(word in slug for word in words)]
+    if len(matches) != 1:
+        return s
+    target, label = matches[0]
+    href = '/' + target + '.html'
+    main = re.search(r'<main\b.*?</main>', s, re.S)
+    if not main or href in main[0]:
+        return s
+    # Keep the existing boat, quote, and WhatsApp destinations.
+    pattern = r'(<nav class="project-links"[^>]*>.*?</a>)'
+    return re.sub(pattern, lambda m: m[1]+f'<a href="{href}">{label}</a>', s, count=1, flags=re.S)
+
+
 def article(s, slug):
     if 'class="f-header"' not in s:
         if 'name="doomseo-id"' in s and '<main>' in s:
@@ -53,7 +79,7 @@ def article(s, slug):
             a = f'<a class="content-button" href="/{name}.html">'
             s = re.sub(re.escape(a)+r'[^<]*</a>', a+label+'</a>', s)
         s = s.replace('</main>', actions(slug)+'</main>')
-    return s
+    return occasion_link(s, slug)
 
 
 def picture(match):
@@ -79,7 +105,10 @@ def prepare(p):
         s = s.replace('<article><h2><a href="https://florentine-sur-seine.fr/blog/', '<article class="blog-entry"><h2><a href="/blog/')
     s = re.sub(r'(<a class="skip-link"[^>]*>Aller au contenu</a>)\s*\1',r'\1',s)
     s = s.replace('florentine.css?v=20261128-contact-prive','florentine.css?v=geo1')
-    s = s.replace('devis-intelligent.js?v=20261128-no-public-phone','devis-intelligent.js?v=20270102-contact')
+    s = s.replace('devis-intelligent.js?v=20261128-no-public-phone','devis-intelligent.js?v=20270102-parcours')
+    if p.name == 'devis-peniche.html':
+        s = s.replace('devis-intelligent.js?v=20270102-contact','devis-intelligent.js?v=20270102-parcours')
+        s = s.replace('florentine.css?v=geo1','florentine.css?v=20270102-parcours')
     s = re.sub(r'(?<!sizes="100vw">)<img src="/(images/[^"]+)\.jpg"[^>]*>',picture,s)
     s = s.replace('florentine.js?v=20261128-contact-prive','florentine.js?v=20270102-contact')
     if p.parent.name == 'blog' and 'class="project-links"' in s:
